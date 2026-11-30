@@ -1,0 +1,4 @@
+# Neither package ships patches; their postinstall `patch-package` scripts are no-ops.
+allowBuilds:
+  "@bundled-es-modules/glob": false
+  style-dictionary: false
