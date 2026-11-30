@@ -1,0 +1,127 @@
+{
+    "color": {
+        "primitive": {
+            "thamrin": {
+                "corporateBlue": {
+                    "$value": "#0f6cbd",
+                    "$type": "color",
+                    "$description": "Thamrin corporate primary blue (from thamrin-web-template)"
+                },
+                "royalBlue": {
+                    "$value": "#12239e",
+                    "$type": "color",
+                    "$description": "Thamrin corporate secondary blue (from thamrin-web-template)"
+                },
+                "skyBlue": {
+                    "$value": "#118dff",
+                    "$type": "color",
+                    "$description": "Thamrin corporate accent & info blue (from thamrin-web-template)"
+                },
+                "charcoal": {
+                    "$value": "#252423",
+                    "$type": "color",
+                    "$description": "Thamrin neutral & warning foreground (from thamrin-web-template)"
+                },
+                "white": {
+                    "$value": "#ffffff",
+                    "$type": "color"
+                },
+                "surface200": {
+                    "$value": "#f4f5f7",
+                    "$type": "color"
+                },
+                "surface300": {
+                    "$value": "#e4e6eb",
+                    "$type": "color"
+                },
+                "slate800": {
+                    "$value": "#1f2937",
+                    "$type": "color"
+                },
+                "green": {
+                    "$value": "#107c10",
+                    "$type": "color"
+                },
+                "amber": {
+                    "$value": "#d9b300",
+                    "$type": "color"
+                },
+                "red": {
+                    "$value": "#d13438",
+                    "$type": "color"
+                }
+            },
+            "yamaha": {
+                "blue1": {
+                    "$value": "#003f73",
+                    "$type": "color",
+                    "$description": "Verified Yamaha Thamrin primary blue (--blue1 in yamaha-thamrin)"
+                },
+                "blue2": {
+                    "$value": "#001f38",
+                    "$type": "color",
+                    "$description": "Verified Yamaha Thamrin dark blue (--blue2 in yamaha-thamrin)"
+                },
+                "red": {
+                    "$value": "#eb1928",
+                    "$type": "color",
+                    "$description": "Verified Yamaha Thamrin accent red (--red in yamaha-thamrin)"
+                }
+            },
+            "honda": {
+                "red": {
+                    "$value": "#e61b33",
+                    "$type": "color",
+                    "$description": "Verified Honda Thamrin primary red (--our-red in honda-thamrin)"
+                },
+                "darkRed": {
+                    "$value": "#5a000b",
+                    "$type": "color",
+                    "$description": "Verified Honda Thamrin dark red (--our-dark-red in honda-thamrin)"
+                },
+                "black": {
+                    "$value": "#240000",
+                    "$type": "color",
+                    "$description": "Verified Honda Thamrin neutral dark (--our-black in honda-thamrin)"
+                }
+            },
+            "mypimclub": {
+                "gold": {
+                    "$value": "#d6a44d",
+                    "$type": "color",
+                    "$description": "Verified MyPIM Club primary gold (AppColors.gold in mypimclub)"
+                },
+                "goldAccent": {
+                    "$value": "#edd185",
+                    "$type": "color",
+                    "$description": "Verified MyPIM Club gold accent (AppColors.goldAccent in mypimclub)"
+                },
+                "goldDeep": {
+                    "$value": "#ce9811",
+                    "$type": "color",
+                    "$description": "Verified MyPIM Club deep gold (AppColors.goldDeep in mypimclub)"
+                },
+                "black": {
+                    "$value": "#000000",
+                    "$type": "color",
+                    "$description": "Verified MyPIM Club scaffold background (AppColors.scaffoldBackground in mypimclub)"
+                },
+                "surface": {
+                    "$value": "#22222c",
+                    "$type": "color",
+                    "$description": "Verified MyPIM Club dark surface (AppColors.surface in mypimclub)"
+                },
+                "textSecondary": {
+                    "$value": "#bbbbbb",
+                    "$type": "color",
+                    "$description": "Verified MyPIM Club secondary text (AppColors.textSecondary in mypimclub)"
+                },
+                "disabled": {
+                    "$value": "#757575",
+                    "$type": "color",
+                    "$description": "Verified MyPIM Club disabled color (AppColors.disabled in mypimclub)"
+                }
+            }
+        }
+    }
+}

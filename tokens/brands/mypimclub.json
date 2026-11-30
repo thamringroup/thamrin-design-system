@@ -1,0 +1,24 @@
+{
+    "theme": {
+        "meta": {
+            "name": { "$value": "mypimclub", "$type": "other" },
+            "isDefault": { "$value": false, "$type": "other" },
+            "prefersDark": { "$value": true, "$type": "other" },
+            "colorScheme": { "$value": "dark", "$type": "other" }
+        },
+        "color": {
+            "base100": { "$value": "{color.primitive.mypimclub.black}", "$type": "color" },
+            "base200": { "$value": "{color.primitive.mypimclub.surface}", "$type": "color" },
+            "base300": { "$value": "{color.primitive.mypimclub.surface}", "$type": "color" },
+            "baseContent": { "$value": "{color.primitive.thamrin.white}", "$type": "color" },
+            "primary": { "$value": "{color.primitive.mypimclub.gold}", "$type": "color" },
+            "primaryContent": { "$value": "{color.primitive.mypimclub.black}", "$type": "color" },
+            "secondary": { "$value": "{color.primitive.mypimclub.goldDeep}", "$type": "color" },
+            "secondaryContent": { "$value": "{color.primitive.mypimclub.black}", "$type": "color" },
+            "accent": { "$value": "{color.primitive.mypimclub.goldAccent}", "$type": "color" },
+            "accentContent": { "$value": "{color.primitive.mypimclub.black}", "$type": "color" },
+            "neutral": { "$value": "{color.primitive.mypimclub.surface}", "$type": "color" },
+            "neutralContent": { "$value": "{color.primitive.mypimclub.textSecondary}", "$type": "color" }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build & tool caches
+.dart_tool/
+packages/flutter/.dart_tool/
+packages/flutter/.flutter-plugins
+packages/flutter/.flutter-plugins-dependencies
+packages/flutter/build/
+packages/flutter/pubspec.lock
+*.tsbuildinfo
+
+# Logs & OS/IDE artifacts
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.zip

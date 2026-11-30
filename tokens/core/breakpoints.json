@@ -1,0 +1,24 @@
+{
+    "breakpoint": {
+        "compactMax": {
+            "$value": "599px",
+            "$type": "dimension",
+            "$description": "ADR-0009 Compact upper bound (< 600dp)"
+        },
+        "mediumMin": {
+            "$value": "600px",
+            "$type": "dimension",
+            "$description": "ADR-0009 Medium lower bound (600dp - 839dp)"
+        },
+        "mediumMax": {
+            "$value": "839px",
+            "$type": "dimension",
+            "$description": "ADR-0009 Medium upper bound (600dp - 839dp)"
+        },
+        "expandedMin": {
+            "$value": "840px",
+            "$type": "dimension",
+            "$description": "ADR-0009 Expanded lower bound (>= 840dp)"
+        }
+    }
+}

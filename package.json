@@ -1,0 +1,54 @@
+{
+    "name": "@thamringroup/design-system",
+    "version": "0.1.0",
+    "description": "Thamrin Group Design System — W3C design tokens and theme packages for Web (Tailwind v4 + daisyUI 5) and Flutter (Material 3)",
+    "type": "module",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/thamringroup/thamrin-design-system.git"
+    },
+    "engines": {
+        "node": ">=22.0.0",
+        "pnpm": ">=10.0.0"
+    },
+    "sideEffects": ["**/*.css"],
+    "main": "./packages/web/dist/tokens.js",
+    "types": "./packages/web/dist/tokens.d.ts",
+    "exports": {
+        ".": {
+            "types": "./packages/web/dist/tokens.d.ts",
+            "import": "./packages/web/dist/tokens.js",
+            "default": "./packages/web/dist/tokens.js"
+        },
+        "./tokens": {
+            "types": "./packages/web/dist/tokens.d.ts",
+            "import": "./packages/web/dist/tokens.js",
+            "default": "./packages/web/dist/tokens.js"
+        },
+        "./tokens.ts": "./packages/web/src/tokens.ts",
+        "./css": "./packages/web/dist/thamrin.css",
+        "./thamrin.css": "./packages/web/dist/thamrin.css",
+        "./themes.css": "./packages/web/dist/themes.css",
+        "./brands/*.css": "./packages/web/dist/brands/*.css"
+    },
+    "files": ["packages/web/dist", "packages/web/src"],
+    "scripts": {
+        "build": "node build/build-tokens.mjs && tsc -p packages/web/tsconfig.json && biome format --write packages/web/src packages/web/dist",
+        "build:tokens": "node build/build-tokens.mjs",
+        "typecheck": "tsc --noEmit",
+        "lint": "biome check .",
+        "lint:fix": "biome check --write .",
+        "format": "biome format --write .",
+        "format:check": "biome format .",
+        "test": "vitest run"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.6.9",
+        "@types/node": "^26.6.11",
+        "style-dictionary": "^4.4.0",
+        "typescript": "^7.0.2",
+        "vitest": "^5.1.2"
+    },
+    "packageManager": "pnpm@12.18.0"
+}
