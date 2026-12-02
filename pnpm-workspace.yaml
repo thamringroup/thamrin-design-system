@@ -1,9 +1,11 @@
 packages:
   - "apps/*"
 
-# Neither package ships patches; their postinstall `patch-package` scripts are no-ops.
+# Neither bundled-es-modules/glob nor style-dictionary ships patches; their postinstall `patch-package` scripts are no-ops.
+# esbuild runs `node install.js` to validate/install its platform binary for Storybook.
 allowBuilds:
   "@bundled-es-modules/glob": false
+  esbuild: true
   style-dictionary: false
 
 minimumReleaseAgeExclude:
