@@ -1,0 +1,28 @@
+{
+    "radius": {
+        "scale": {
+            "none": { "$value": "0px", "$type": "dimension" },
+            "sm": { "$value": "0.25rem", "$type": "dimension", "$description": "4px at 16px root" },
+            "md": { "$value": "0.5rem", "$type": "dimension", "$description": "8px at 16px root" },
+            "lg": { "$value": "1rem", "$type": "dimension", "$description": "16px at 16px root" },
+            "full": { "$value": "9999px", "$type": "dimension" }
+        },
+        "semantic": {
+            "selector": {
+                "$value": "{radius.scale.sm}",
+                "$type": "dimension",
+                "$description": "daisyUI --radius-selector (0.25rem / 4dp)"
+            },
+            "field": {
+                "$value": "{radius.scale.sm}",
+                "$type": "dimension",
+                "$description": "daisyUI --radius-field (0.25rem / 4dp)"
+            },
+            "box": {
+                "$value": "{radius.scale.md}",
+                "$type": "dimension",
+                "$description": "daisyUI --radius-box (0.5rem / 8dp)"
+            }
+        }
+    }
+}

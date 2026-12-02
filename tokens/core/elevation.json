@@ -1,0 +1,46 @@
+{
+    "elevation": {
+        "shadow": {
+            "none": {
+                "$value": "none",
+                "$type": "shadow"
+            },
+            "sm": {
+                "$value": {
+                    "color": "#0000000d",
+                    "offsetX": "0px",
+                    "offsetY": "1px",
+                    "blur": "2px",
+                    "spread": "0px"
+                },
+                "$type": "shadow"
+            },
+            "md": {
+                "$value": {
+                    "color": "#0000001a",
+                    "offsetX": "0px",
+                    "offsetY": "4px",
+                    "blur": "6px",
+                    "spread": "-1px"
+                },
+                "$type": "shadow"
+            },
+            "lg": {
+                "$value": {
+                    "color": "#0000001a",
+                    "offsetX": "0px",
+                    "offsetY": "10px",
+                    "blur": "15px",
+                    "spread": "-3px"
+                },
+                "$type": "shadow"
+            }
+        },
+        "dp": {
+            "none": { "$value": 0, "$type": "number" },
+            "sm": { "$value": 1, "$type": "number" },
+            "md": { "$value": 3, "$type": "number" },
+            "lg": { "$value": 6, "$type": "number" }
+        }
+    }
+}

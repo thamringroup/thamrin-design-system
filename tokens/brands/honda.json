@@ -1,0 +1,16 @@
+{
+    "theme": {
+        "meta": {
+            "name": { "$value": "honda", "$type": "other" },
+            "isDefault": { "$value": false, "$type": "other" },
+            "prefersDark": { "$value": false, "$type": "other" },
+            "colorScheme": { "$value": "light", "$type": "other" }
+        },
+        "color": {
+            "primary": { "$value": "{color.primitive.honda.red}", "$type": "color" },
+            "secondary": { "$value": "{color.primitive.honda.darkRed}", "$type": "color" },
+            "accent": { "$value": "{color.primitive.honda.red}", "$type": "color" },
+            "neutral": { "$value": "{color.primitive.honda.black}", "$type": "color" }
+        }
+    }
+}

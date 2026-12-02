@@ -1,0 +1,39 @@
+{
+    "theme": {
+        "meta": {
+            "name": { "$value": "thamrin", "$type": "other" },
+            "isDefault": { "$value": true, "$type": "other" },
+            "prefersDark": { "$value": false, "$type": "other" },
+            "colorScheme": { "$value": "light", "$type": "other" }
+        },
+        "color": {
+            "base100": { "$value": "{color.primitive.thamrin.white}", "$type": "color" },
+            "base200": { "$value": "{color.primitive.thamrin.surface200}", "$type": "color" },
+            "base300": { "$value": "{color.primitive.thamrin.surface300}", "$type": "color" },
+            "baseContent": { "$value": "{color.primitive.thamrin.slate800}", "$type": "color" },
+            "primary": { "$value": "{color.primitive.thamrin.corporateBlue}", "$type": "color" },
+            "primaryContent": { "$value": "{color.primitive.thamrin.white}", "$type": "color" },
+            "secondary": { "$value": "{color.primitive.thamrin.royalBlue}", "$type": "color" },
+            "secondaryContent": { "$value": "{color.primitive.thamrin.white}", "$type": "color" },
+            "accent": { "$value": "{color.primitive.thamrin.skyBlue}", "$type": "color" },
+            "accentContent": { "$value": "{color.primitive.thamrin.white}", "$type": "color" },
+            "neutral": { "$value": "{color.primitive.thamrin.charcoal}", "$type": "color" },
+            "neutralContent": { "$value": "{color.primitive.thamrin.white}", "$type": "color" },
+            "info": { "$value": "{color.primitive.thamrin.skyBlue}", "$type": "color" },
+            "infoContent": { "$value": "{color.primitive.thamrin.white}", "$type": "color" },
+            "success": { "$value": "{color.primitive.thamrin.green}", "$type": "color" },
+            "successContent": { "$value": "{color.primitive.thamrin.white}", "$type": "color" },
+            "warning": { "$value": "{color.primitive.thamrin.amber}", "$type": "color" },
+            "warningContent": { "$value": "{color.primitive.thamrin.charcoal}", "$type": "color" },
+            "error": { "$value": "{color.primitive.thamrin.red}", "$type": "color" },
+            "errorContent": { "$value": "{color.primitive.thamrin.white}", "$type": "color" },
+            "disabled": { "$value": "{color.primitive.thamrin.disabled}", "$type": "color" }
+        },
+        "typography": {
+            "fontFamilySans": {
+                "$value": "{typography.fontFamily.sans}",
+                "$type": "fontFamily"
+            }
+        }
+    }
+}

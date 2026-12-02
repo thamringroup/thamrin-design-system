@@ -1,0 +1,26 @@
+{
+    "name": "@thamringroup/design-system-web",
+    "version": "0.1.0",
+    "description": "Thamrin Group Design System web CSS and TypeScript tokens",
+    "type": "module",
+    "sideEffects": ["**/*.css"],
+    "main": "./dist/tokens.js",
+    "types": "./dist/tokens.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/tokens.d.ts",
+            "import": "./dist/tokens.js",
+            "default": "./dist/tokens.js"
+        },
+        "./tokens": {
+            "types": "./dist/tokens.d.ts",
+            "import": "./dist/tokens.js",
+            "default": "./dist/tokens.js"
+        },
+        "./tokens.ts": "./src/tokens.ts",
+        "./css": "./dist/thamrin.css",
+        "./thamrin.css": "./dist/thamrin.css",
+        "./themes.css": "./dist/themes.css",
+        "./brands/*.css": "./dist/brands/*.css"
+    }
+}

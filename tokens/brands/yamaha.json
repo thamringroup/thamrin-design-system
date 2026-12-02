@@ -1,0 +1,15 @@
+{
+    "theme": {
+        "meta": {
+            "name": { "$value": "yamaha", "$type": "other" },
+            "isDefault": { "$value": false, "$type": "other" },
+            "prefersDark": { "$value": false, "$type": "other" },
+            "colorScheme": { "$value": "light", "$type": "other" }
+        },
+        "color": {
+            "primary": { "$value": "{color.primitive.yamaha.blue1}", "$type": "color" },
+            "secondary": { "$value": "{color.primitive.yamaha.blue2}", "$type": "color" },
+            "accent": { "$value": "{color.primitive.yamaha.red}", "$type": "color" }
+        }
+    }
+}
