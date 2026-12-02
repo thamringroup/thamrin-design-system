@@ -19,6 +19,13 @@ packages/flutter/example/.flutter-plugins
 packages/flutter/example/.flutter-plugins-dependencies
 packages/flutter/example/build/
 packages/flutter/example/pubspec.lock
+apps/widgetbook/.dart_tool/
+apps/widgetbook/.flutter-plugins
+apps/widgetbook/.flutter-plugins-dependencies
+apps/widgetbook/build/
+apps/widgetbook/pubspec.lock
+storybook-static/
+apps/storybook/storybook-static/
 *.tsbuildinfo
 
 # Logs & OS/IDE artifacts

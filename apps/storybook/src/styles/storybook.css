@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "@thamringroup/design-system/themes.css";
+@source "../../../../packages/web/src/react";
+
+@plugin "daisyui" {
+    themes:
+        thamrin --default,
+        yamaha,
+        honda,
+        mypimclub;
+    logs: false;
+}
