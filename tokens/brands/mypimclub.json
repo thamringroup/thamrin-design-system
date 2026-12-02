@@ -18,7 +18,37 @@
             "accent": { "$value": "{color.primitive.mypimclub.goldAccent}", "$type": "color" },
             "accentContent": { "$value": "{color.primitive.mypimclub.black}", "$type": "color" },
             "neutral": { "$value": "{color.primitive.mypimclub.surface}", "$type": "color" },
-            "neutralContent": { "$value": "{color.primitive.mypimclub.textSecondary}", "$type": "color" }
+            "neutralContent": { "$value": "{color.primitive.mypimclub.textSecondary}", "$type": "color" },
+            "disabled": { "$value": "{color.primitive.mypimclub.disabled}", "$type": "color" }
+        },
+        "typography": {
+            "fontFamilySans": {
+                "$value": [
+                    "Poppins",
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif"
+                ],
+                "$type": "fontFamily",
+                "$description": "MyPIM Club primary sans-serif stack (GoogleFonts.poppins in mypimclub)"
+            }
+        },
+        "gradient": {
+            "brand": {
+                "$value": {
+                    "type": "linear",
+                    "angleDeg": 90,
+                    "colors": ["{color.primitive.mypimclub.gold}", "{color.primitive.mypimclub.goldAccent}"],
+                    "stops": [0.33, 0.67]
+                },
+                "$type": "other",
+                "$description": "MyPIM Club gold gradient (goldPimGradient in mypimclub)"
+            }
         }
     }
 }

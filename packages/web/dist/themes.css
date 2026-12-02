@@ -25,6 +25,7 @@
     --color-warning-content: #252423;
     --color-error: #d13438;
     --color-error-content: #ffffff;
+    --color-disabled: #a9a9a9;
     --radius-selector: 0.25rem;
     --radius-field: 0.25rem;
     --radius-box: 0.5rem;
@@ -54,6 +55,7 @@
     --color-warning-content: #252423;
     --color-error: #d13438;
     --color-error-content: #ffffff;
+    --color-disabled: #a9a9a9;
     --radius-selector: 0.25rem;
     --radius-field: 0.25rem;
     --radius-box: 0.5rem;
@@ -83,9 +85,18 @@
     --color-warning-content: #252423;
     --color-error: #d13438;
     --color-error-content: #ffffff;
+    --color-disabled: #757575;
+    --gradient-brand: linear-gradient(90deg, #d6a44d 33%, #edd185 67%);
     --radius-selector: 0.25rem;
     --radius-field: 0.25rem;
     --radius-box: 0.5rem;
+}
+
+[data-theme="mypimclub"] {
+    --font-sans:
+        "Poppins", "Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial",
+        sans-serif;
+    --gradient-brand: linear-gradient(90deg, #d6a44d 33%, #edd185 67%);
 }
 
 @plugin "daisyui/theme" {
@@ -112,6 +123,7 @@
     --color-warning-content: #252423;
     --color-error: #d13438;
     --color-error-content: #ffffff;
+    --color-disabled: #a9a9a9;
     --radius-selector: 0.25rem;
     --radius-field: 0.25rem;
     --radius-box: 0.5rem;

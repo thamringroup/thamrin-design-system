@@ -49,6 +49,11 @@
                 "red": {
                     "$value": "#d13438",
                     "$type": "color"
+                },
+                "disabled": {
+                    "$value": "#a9a9a9",
+                    "$type": "color",
+                    "$description": "Shared neutral disabled color (--color-disabled in Thamrin dealer apps)"
                 }
             },
             "yamaha": {

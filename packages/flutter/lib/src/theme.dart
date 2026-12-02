@@ -9,21 +9,31 @@ abstract final class ThamrinTheme {
   static ThemeData fromBrand(
     ThamrinBrand brand, {
     PageTransitionsTheme? pageTransitionsTheme,
+    String? fontFamily,
   }) {
     final palette = ThamrinTokens.paletteFor(brand);
     return palette.isDark
-        ? dark(brand: brand, pageTransitionsTheme: pageTransitionsTheme)
-        : light(brand: brand, pageTransitionsTheme: pageTransitionsTheme);
+        ? dark(
+            brand: brand,
+            pageTransitionsTheme: pageTransitionsTheme,
+            fontFamily: fontFamily,
+          )
+        : light(
+            brand: brand,
+            pageTransitionsTheme: pageTransitionsTheme,
+            fontFamily: fontFamily,
+          );
   }
 
   /// Builds a light Material 3 [ThemeData] for [brand].
   ///
   /// For dark-native brands (such as [ThamrinBrand.mypimclub]), light corporate
   /// neutral surfaces from [ThamrinTokens.thamrin] are preserved while retaining
-  /// the brand's primary, secondary, and accent colors.
+  /// the brand's primary, secondary, accent, disabled, font, and gradient tokens.
   static ThemeData light({
     ThamrinBrand brand = ThamrinBrand.thamrin,
     PageTransitionsTheme? pageTransitionsTheme,
+    String? fontFamily,
   }) {
     final raw = ThamrinTokens.paletteFor(brand);
     final base = ThamrinTokens.thamrin;
@@ -50,6 +60,10 @@ abstract final class ThamrinTheme {
             warningContent: raw.warningContent,
             error: raw.error,
             errorContent: raw.errorContent,
+            disabled: raw.disabled,
+            fontFamily: raw.fontFamily,
+            fontFamilyFallback: raw.fontFamilyFallback,
+            brandGradient: raw.brandGradient,
           )
         : raw;
 
@@ -78,6 +92,7 @@ abstract final class ThamrinTheme {
       palette: palette,
       brightness: Brightness.light,
       pageTransitionsTheme: pageTransitionsTheme,
+      fontFamily: fontFamily,
     );
   }
 
@@ -85,6 +100,7 @@ abstract final class ThamrinTheme {
   static ThemeData dark({
     ThamrinBrand brand = ThamrinBrand.mypimclub,
     PageTransitionsTheme? pageTransitionsTheme,
+    String? fontFamily,
   }) {
     final raw = ThamrinTokens.paletteFor(brand);
     final seedScheme = ColorScheme.fromSeed(
@@ -116,6 +132,10 @@ abstract final class ThamrinTheme {
             warningContent: raw.warningContent,
             error: raw.error,
             errorContent: raw.errorContent,
+            disabled: raw.disabled,
+            fontFamily: raw.fontFamily,
+            fontFamilyFallback: raw.fontFamilyFallback,
+            brandGradient: raw.brandGradient,
           );
 
     final colorScheme = seedScheme.copyWith(
@@ -138,6 +158,7 @@ abstract final class ThamrinTheme {
       palette: palette,
       brightness: Brightness.dark,
       pageTransitionsTheme: pageTransitionsTheme,
+      fontFamily: fontFamily,
     );
   }
 
@@ -146,17 +167,20 @@ abstract final class ThamrinTheme {
     required ThamrinPalette palette,
     required Brightness brightness,
     PageTransitionsTheme? pageTransitionsTheme,
+    String? fontFamily,
   }) {
+    final resolvedFontFamily = fontFamily ?? palette.fontFamily;
     final baseTheme = ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
-      fontFamily: ThamrinTokens.fontFamilySans,
-      fontFamilyFallback: ThamrinTokens.fontFamilyFallback,
+      fontFamily: resolvedFontFamily,
+      fontFamilyFallback: palette.fontFamilyFallback,
     );
 
     return baseTheme.copyWith(
       scaffoldBackgroundColor: palette.base100,
+      disabledColor: palette.disabled,
       pageTransitionsTheme: pageTransitionsTheme,
       appBarTheme: AppBarTheme(
         backgroundColor: palette.base100,
@@ -206,6 +230,7 @@ abstract final class ThamrinTheme {
         ThamrinSemanticColors.fromPalette(palette),
         const ThamrinSpacing.standard(),
         const ThamrinRadius.standard(),
+        ThamrinGradients.fromPalette(palette),
       ],
     );
   }

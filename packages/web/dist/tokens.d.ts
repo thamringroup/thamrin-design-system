@@ -116,6 +116,19 @@ export declare const thamrinTokens: {
             readonly name: "thamrin";
             readonly colorScheme: "light";
             readonly prefersDark: false;
+            readonly fontFamily: {
+                readonly sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif';
+                readonly stack: readonly [
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ];
+            };
             readonly colors: {
                 readonly base100: "#ffffff";
                 readonly base200: "#f4f5f7";
@@ -137,12 +150,29 @@ export declare const thamrinTokens: {
                 readonly warningContent: "#252423";
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
+                readonly disabled: "#a9a9a9";
+            };
+            readonly gradients: {
+                readonly brand: null;
             };
         };
         readonly honda: {
             readonly name: "honda";
             readonly colorScheme: "light";
             readonly prefersDark: false;
+            readonly fontFamily: {
+                readonly sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif';
+                readonly stack: readonly [
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ];
+            };
             readonly colors: {
                 readonly base100: "#ffffff";
                 readonly base200: "#f4f5f7";
@@ -164,12 +194,30 @@ export declare const thamrinTokens: {
                 readonly warningContent: "#252423";
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
+                readonly disabled: "#a9a9a9";
+            };
+            readonly gradients: {
+                readonly brand: null;
             };
         };
         readonly mypimclub: {
             readonly name: "mypimclub";
             readonly colorScheme: "dark";
             readonly prefersDark: true;
+            readonly fontFamily: {
+                readonly sans: '"Poppins", "Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif';
+                readonly stack: readonly [
+                    "Poppins",
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ];
+            };
             readonly colors: {
                 readonly base100: "#000000";
                 readonly base200: "#22222c";
@@ -191,12 +239,33 @@ export declare const thamrinTokens: {
                 readonly warningContent: "#252423";
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
+                readonly disabled: "#757575";
+            };
+            readonly gradients: {
+                readonly brand: {
+                    readonly css: "linear-gradient(90deg, #d6a44d 33%, #edd185 67%)";
+                    readonly colors: readonly ["#d6a44d", "#edd185"];
+                    readonly stops: readonly [0.33, 0.67];
+                };
             };
         };
         readonly yamaha: {
             readonly name: "yamaha";
             readonly colorScheme: "light";
             readonly prefersDark: false;
+            readonly fontFamily: {
+                readonly sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif';
+                readonly stack: readonly [
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ];
+            };
             readonly colors: {
                 readonly base100: "#ffffff";
                 readonly base200: "#f4f5f7";
@@ -218,6 +287,10 @@ export declare const thamrinTokens: {
                 readonly warningContent: "#252423";
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
+                readonly disabled: "#a9a9a9";
+            };
+            readonly gradients: {
+                readonly brand: null;
             };
         };
     };
@@ -229,6 +302,19 @@ export declare const thamrinTheme: {
     readonly name: "thamrin";
     readonly colorScheme: "light";
     readonly prefersDark: false;
+    readonly fontFamily: {
+        readonly sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif';
+        readonly stack: readonly [
+            "Inter",
+            "Segoe UI",
+            "-apple-system",
+            "BlinkMacSystemFont",
+            "Roboto",
+            "Helvetica Neue",
+            "Arial",
+            "sans-serif",
+        ];
+    };
     readonly colors: {
         readonly base100: "#ffffff";
         readonly base200: "#f4f5f7";
@@ -250,6 +336,10 @@ export declare const thamrinTheme: {
         readonly warningContent: "#252423";
         readonly error: "#d13438";
         readonly errorContent: "#ffffff";
+        readonly disabled: "#a9a9a9";
+    };
+    readonly gradients: {
+        readonly brand: null;
     };
 };
 export declare const thamrinBreakpoints: {
@@ -474,6 +564,19 @@ export declare const tokens: {
             readonly name: "thamrin";
             readonly colorScheme: "light";
             readonly prefersDark: false;
+            readonly fontFamily: {
+                readonly sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif';
+                readonly stack: readonly [
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ];
+            };
             readonly colors: {
                 readonly base100: "#ffffff";
                 readonly base200: "#f4f5f7";
@@ -495,12 +598,29 @@ export declare const tokens: {
                 readonly warningContent: "#252423";
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
+                readonly disabled: "#a9a9a9";
+            };
+            readonly gradients: {
+                readonly brand: null;
             };
         };
         readonly honda: {
             readonly name: "honda";
             readonly colorScheme: "light";
             readonly prefersDark: false;
+            readonly fontFamily: {
+                readonly sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif';
+                readonly stack: readonly [
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ];
+            };
             readonly colors: {
                 readonly base100: "#ffffff";
                 readonly base200: "#f4f5f7";
@@ -522,12 +642,30 @@ export declare const tokens: {
                 readonly warningContent: "#252423";
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
+                readonly disabled: "#a9a9a9";
+            };
+            readonly gradients: {
+                readonly brand: null;
             };
         };
         readonly mypimclub: {
             readonly name: "mypimclub";
             readonly colorScheme: "dark";
             readonly prefersDark: true;
+            readonly fontFamily: {
+                readonly sans: '"Poppins", "Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif';
+                readonly stack: readonly [
+                    "Poppins",
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ];
+            };
             readonly colors: {
                 readonly base100: "#000000";
                 readonly base200: "#22222c";
@@ -549,12 +687,33 @@ export declare const tokens: {
                 readonly warningContent: "#252423";
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
+                readonly disabled: "#757575";
+            };
+            readonly gradients: {
+                readonly brand: {
+                    readonly css: "linear-gradient(90deg, #d6a44d 33%, #edd185 67%)";
+                    readonly colors: readonly ["#d6a44d", "#edd185"];
+                    readonly stops: readonly [0.33, 0.67];
+                };
             };
         };
         readonly yamaha: {
             readonly name: "yamaha";
             readonly colorScheme: "light";
             readonly prefersDark: false;
+            readonly fontFamily: {
+                readonly sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif';
+                readonly stack: readonly [
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ];
+            };
             readonly colors: {
                 readonly base100: "#ffffff";
                 readonly base200: "#f4f5f7";
@@ -576,6 +735,10 @@ export declare const tokens: {
                 readonly warningContent: "#252423";
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
+                readonly disabled: "#a9a9a9";
+            };
+            readonly gradients: {
+                readonly brand: null;
             };
         };
     };

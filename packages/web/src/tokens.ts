@@ -119,6 +119,19 @@ export const thamrinTokens = {
             name: "thamrin",
             colorScheme: "light",
             prefersDark: false,
+            fontFamily: {
+                sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif',
+                stack: [
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ],
+            },
             colors: {
                 base100: "#ffffff",
                 base200: "#f4f5f7",
@@ -140,12 +153,29 @@ export const thamrinTokens = {
                 warningContent: "#252423",
                 error: "#d13438",
                 errorContent: "#ffffff",
+                disabled: "#a9a9a9",
+            },
+            gradients: {
+                brand: null,
             },
         },
         honda: {
             name: "honda",
             colorScheme: "light",
             prefersDark: false,
+            fontFamily: {
+                sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif',
+                stack: [
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ],
+            },
             colors: {
                 base100: "#ffffff",
                 base200: "#f4f5f7",
@@ -167,12 +197,30 @@ export const thamrinTokens = {
                 warningContent: "#252423",
                 error: "#d13438",
                 errorContent: "#ffffff",
+                disabled: "#a9a9a9",
+            },
+            gradients: {
+                brand: null,
             },
         },
         mypimclub: {
             name: "mypimclub",
             colorScheme: "dark",
             prefersDark: true,
+            fontFamily: {
+                sans: '"Poppins", "Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif',
+                stack: [
+                    "Poppins",
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ],
+            },
             colors: {
                 base100: "#000000",
                 base200: "#22222c",
@@ -194,12 +242,33 @@ export const thamrinTokens = {
                 warningContent: "#252423",
                 error: "#d13438",
                 errorContent: "#ffffff",
+                disabled: "#757575",
+            },
+            gradients: {
+                brand: {
+                    css: "linear-gradient(90deg, #d6a44d 33%, #edd185 67%)",
+                    colors: ["#d6a44d", "#edd185"],
+                    stops: [0.33, 0.67],
+                },
             },
         },
         yamaha: {
             name: "yamaha",
             colorScheme: "light",
             prefersDark: false,
+            fontFamily: {
+                sans: '"Inter", "Segoe UI", -apple-system, "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", sans-serif',
+                stack: [
+                    "Inter",
+                    "Segoe UI",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Roboto",
+                    "Helvetica Neue",
+                    "Arial",
+                    "sans-serif",
+                ],
+            },
             colors: {
                 base100: "#ffffff",
                 base200: "#f4f5f7",
@@ -221,6 +290,10 @@ export const thamrinTokens = {
                 warningContent: "#252423",
                 error: "#d13438",
                 errorContent: "#ffffff",
+                disabled: "#a9a9a9",
+            },
+            gradients: {
+                brand: null,
             },
         },
     },

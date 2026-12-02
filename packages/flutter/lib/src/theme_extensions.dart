@@ -21,6 +21,7 @@ class ThamrinSemanticColors extends ThemeExtension<ThamrinSemanticColors> {
     required this.onWarning,
     required this.error,
     required this.onError,
+    required this.disabled,
     required this.surfaceSubtle,
     required this.surfaceMuted,
   });
@@ -39,6 +40,7 @@ class ThamrinSemanticColors extends ThemeExtension<ThamrinSemanticColors> {
       onWarning: palette.warningContent,
       error: palette.error,
       onError: palette.errorContent,
+      disabled: palette.disabled,
       surfaceSubtle: palette.base200,
       surfaceMuted: palette.base300,
     );
@@ -56,6 +58,7 @@ class ThamrinSemanticColors extends ThemeExtension<ThamrinSemanticColors> {
   final Color onWarning;
   final Color error;
   final Color onError;
+  final Color disabled;
   final Color surfaceSubtle;
   final Color surfaceMuted;
 
@@ -73,6 +76,7 @@ class ThamrinSemanticColors extends ThemeExtension<ThamrinSemanticColors> {
     Color? onWarning,
     Color? error,
     Color? onError,
+    Color? disabled,
     Color? surfaceSubtle,
     Color? surfaceMuted,
   }) {
@@ -89,6 +93,7 @@ class ThamrinSemanticColors extends ThemeExtension<ThamrinSemanticColors> {
       onWarning: onWarning ?? this.onWarning,
       error: error ?? this.error,
       onError: onError ?? this.onError,
+      disabled: disabled ?? this.disabled,
       surfaceSubtle: surfaceSubtle ?? this.surfaceSubtle,
       surfaceMuted: surfaceMuted ?? this.surfaceMuted,
     );
@@ -115,11 +120,40 @@ class ThamrinSemanticColors extends ThemeExtension<ThamrinSemanticColors> {
       onWarning: Color.lerp(onWarning, other.onWarning, t) ?? onWarning,
       error: Color.lerp(error, other.error, t) ?? error,
       onError: Color.lerp(onError, other.onError, t) ?? onError,
+      disabled: Color.lerp(disabled, other.disabled, t) ?? disabled,
       surfaceSubtle:
           Color.lerp(surfaceSubtle, other.surfaceSubtle, t) ?? surfaceSubtle,
       surfaceMuted:
           Color.lerp(surfaceMuted, other.surfaceMuted, t) ?? surfaceMuted,
     );
+  }
+}
+
+/// Optional brand gradient tokens exposed as a Flutter [ThemeExtension].
+@immutable
+class ThamrinGradients extends ThemeExtension<ThamrinGradients> {
+  const ThamrinGradients({this.brand});
+
+  factory ThamrinGradients.fromPalette(ThamrinPalette palette) {
+    return ThamrinGradients(brand: palette.brandGradient);
+  }
+
+  final LinearGradient? brand;
+
+  @override
+  ThamrinGradients copyWith({LinearGradient? brand, bool clearBrand = false}) {
+    return ThamrinGradients(brand: clearBrand ? null : (brand ?? this.brand));
+  }
+
+  @override
+  ThamrinGradients lerp(
+    covariant ThemeExtension<ThamrinGradients>? other,
+    double t,
+  ) {
+    if (other is! ThamrinGradients) {
+      return this;
+    }
+    return ThamrinGradients(brand: LinearGradient.lerp(brand, other.brand, t));
   }
 }
 
@@ -276,4 +310,7 @@ extension ThamrinThemeContext on BuildContext {
 
   ThamrinWindowSizeClass get thamrinWindowSizeClass =>
       ThamrinBreakpoints.of(this);
+
+  ThamrinGradients get thamrinGradients =>
+      Theme.of(this).extension<ThamrinGradients>() ?? const ThamrinGradients();
 }

@@ -19,6 +19,9 @@ void main() {
       expect(palette.warning, const Color(0xFFD9B300));
       expect(palette.warningContent, const Color(0xFF252423));
       expect(palette.error, const Color(0xFFD13438));
+      expect(palette.disabled, const Color(0xFFA9A9A9));
+      expect(palette.fontFamily, 'Inter');
+      expect(palette.brandGradient, isNull);
 
       expect(ThamrinTokens.fontFamilySans, 'Inter');
       expect(ThamrinTokens.radiusSelector, 4.0);
@@ -48,6 +51,14 @@ void main() {
         expect(mypimclub.primary, const Color(0xFFD6A44D));
         expect(mypimclub.base100, const Color(0xFF000000));
         expect(mypimclub.base200, const Color(0xFF22222C));
+        expect(mypimclub.disabled, const Color(0xFF757575));
+        expect(mypimclub.fontFamily, 'Poppins');
+        expect(mypimclub.brandGradient, isNotNull);
+        expect(mypimclub.brandGradient!.colors, const <Color>[
+          Color(0xFFD6A44D),
+          Color(0xFFEDD185),
+        ]);
+        expect(mypimclub.brandGradient!.stops, const <double>[0.33, 0.67]);
       },
     );
   });
@@ -85,11 +96,17 @@ void main() {
       final colors = theme.extension<ThamrinSemanticColors>();
       final spacing = theme.extension<ThamrinSpacing>();
       final radius = theme.extension<ThamrinRadius>();
+      final gradients = theme.extension<ThamrinGradients>();
 
       expect(colors, isNotNull);
       expect(colors!.success, const Color(0xFF107C10));
       expect(colors.warning, const Color(0xFFD9B300));
       expect(colors.error, const Color(0xFFD13438));
+      expect(colors.disabled, const Color(0xFFA9A9A9));
+      expect(theme.disabledColor, const Color(0xFFA9A9A9));
+      expect(theme.textTheme.bodyMedium?.fontFamily, 'Inter');
+      expect(gradients, isNotNull);
+      expect(gradients!.brand, isNull);
 
       expect(spacing, isNotNull);
       expect(spacing!.xs, 4.0);
@@ -106,17 +123,51 @@ void main() {
       expect(radius.boxBorderRadius, BorderRadius.circular(8.0));
     });
 
-    test('fromBrand() selects native brightness for dark-first brand', () {
-      final mypimTheme = ThamrinTheme.fromBrand(ThamrinBrand.mypimclub);
-      expect(mypimTheme.brightness, Brightness.dark);
-      expect(mypimTheme.colorScheme.primary, const Color(0xFFD6A44D));
-      expect(mypimTheme.scaffoldBackgroundColor, const Color(0xFF000000));
+    test(
+      'fromBrand() selects native brightness, gradient, disabled, and fontFamily',
+      () {
+        final mypimTheme = ThamrinTheme.fromBrand(ThamrinBrand.mypimclub);
+        expect(mypimTheme.brightness, Brightness.dark);
+        expect(mypimTheme.colorScheme.primary, const Color(0xFFD6A44D));
+        expect(mypimTheme.scaffoldBackgroundColor, const Color(0xFF000000));
+        expect(mypimTheme.disabledColor, const Color(0xFF757575));
+        expect(
+          mypimTheme.extension<ThamrinSemanticColors>()?.disabled,
+          const Color(0xFF757575),
+        );
+        expect(mypimTheme.textTheme.bodyMedium?.fontFamily, 'Poppins');
 
-      final mypimLight = ThamrinTheme.light(brand: ThamrinBrand.mypimclub);
-      expect(mypimLight.brightness, Brightness.light);
-      expect(mypimLight.colorScheme.primary, const Color(0xFFD6A44D));
-      expect(mypimLight.colorScheme.surface, const Color(0xFFFFFFFF));
-    });
+        final mypimGradients = mypimTheme.extension<ThamrinGradients>();
+        expect(mypimGradients, isNotNull);
+        expect(mypimGradients!.brand?.colors, const <Color>[
+          Color(0xFFD6A44D),
+          Color(0xFFEDD185),
+        ]);
+        expect(mypimGradients.brand?.stops, const <double>[0.33, 0.67]);
+
+        final customFontTheme = ThamrinTheme.fromBrand(
+          ThamrinBrand.mypimclub,
+          fontFamily: 'Poppins_regular',
+        );
+        expect(
+          customFontTheme.textTheme.bodyMedium?.fontFamily,
+          'Poppins_regular',
+        );
+
+        final mypimLight = ThamrinTheme.light(
+          brand: ThamrinBrand.mypimclub,
+          fontFamily: 'CustomFont',
+        );
+        expect(mypimLight.brightness, Brightness.light);
+        expect(mypimLight.colorScheme.primary, const Color(0xFFD6A44D));
+        expect(mypimLight.colorScheme.surface, const Color(0xFFFFFFFF));
+        expect(mypimLight.textTheme.bodyMedium?.fontFamily, 'CustomFont');
+        expect(
+          mypimLight.extension<ThamrinGradients>()?.brand?.colors,
+          const <Color>[Color(0xFFD6A44D), Color(0xFFEDD185)],
+        );
+      },
+    );
 
     testWidgets(
       'BuildContext extensions resolve theme tokens and breakpoints',
@@ -124,6 +175,7 @@ void main() {
         late ThamrinSemanticColors resolvedColors;
         late ThamrinSpacing resolvedSpacing;
         late ThamrinRadius resolvedRadius;
+        late ThamrinGradients resolvedGradients;
         late ThamrinWindowSizeClass resolvedSize;
 
         tester.view.physicalSize = const Size(700, 900);
@@ -133,12 +185,13 @@ void main() {
 
         await tester.pumpWidget(
           MaterialApp(
-            theme: ThamrinTheme.light(brand: ThamrinBrand.yamaha),
+            theme: ThamrinTheme.fromBrand(ThamrinBrand.mypimclub),
             home: Builder(
               builder: (context) {
                 resolvedColors = context.thamrinColors;
                 resolvedSpacing = context.thamrinSpacing;
                 resolvedRadius = context.thamrinRadius;
+                resolvedGradients = context.thamrinGradients;
                 resolvedSize = context.thamrinWindowSizeClass;
                 return const SizedBox.shrink();
               },
@@ -146,9 +199,14 @@ void main() {
           ),
         );
 
-        expect(resolvedColors.accent, const Color(0xFFEB1928));
+        expect(resolvedColors.accent, const Color(0xFFEDD185));
+        expect(resolvedColors.disabled, const Color(0xFF757575));
         expect(resolvedSpacing.md, 16.0);
         expect(resolvedRadius.box, 8.0);
+        expect(resolvedGradients.brand?.colors, const <Color>[
+          Color(0xFFD6A44D),
+          Color(0xFFEDD185),
+        ]);
         expect(resolvedSize, ThamrinWindowSizeClass.medium);
       },
     );

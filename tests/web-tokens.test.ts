@@ -32,6 +32,9 @@ describe("Thamrin Web Design Tokens", () => {
         expect(thamrinTheme.colors.warning).toBe("#d9b300");
         expect(thamrinTheme.colors.warningContent).toBe("#252423");
         expect(thamrinTheme.colors.error).toBe("#d13438");
+        expect(thamrinTheme.colors.disabled).toBe("#a9a9a9");
+        expect(thamrinTheme.fontFamily.stack[0]).toBe("Inter");
+        expect(thamrinTheme.gradients.brand).toBeNull();
 
         expect(thamrinRadius.css.selector).toBe("0.25rem");
         expect(thamrinRadius.css.field).toBe("0.25rem");
@@ -76,32 +79,50 @@ describe("Thamrin Web Design Tokens", () => {
         expect(mypimclub.colors.primary).toBe("#d6a44d");
         expect(mypimclub.colors.base100).toBe("#000000");
         expect(mypimclub.colors.base200).toBe("#22222c");
+        expect(mypimclub.colors.disabled).toBe("#757575");
+        expect(mypimclub.fontFamily.stack[0]).toBe("Poppins");
+        expect(mypimclub.gradients.brand).toEqual({
+            css: "linear-gradient(90deg, #d6a44d 33%, #edd185 67%)",
+            colors: ["#d6a44d", "#edd185"],
+            stops: [0.33, 0.67],
+        });
     });
 
     it("generates Tailwind v4 @theme and daisyUI 5 CSS outputs", () => {
         const thamrinCssPath = path.join(WEB_DIST_DIR, "thamrin.css");
         const themesCssPath = path.join(WEB_DIST_DIR, "themes.css");
         const yamahaCssPath = path.join(WEB_DIST_DIR, "brands", "yamaha.css");
+        const mypimclubCssPath = path.join(WEB_DIST_DIR, "brands", "mypimclub.css");
 
         expect(existsSync(thamrinCssPath)).toBe(true);
         expect(existsSync(themesCssPath)).toBe(true);
         expect(existsSync(yamahaCssPath)).toBe(true);
+        expect(existsSync(mypimclubCssPath)).toBe(true);
 
         const thamrinCss = readFileSync(thamrinCssPath, "utf8");
         expect(thamrinCss).toContain('@plugin "daisyui/theme"');
         expect(thamrinCss).toContain('name: "thamrin";');
         expect(thamrinCss).toContain("default: true;");
         expect(thamrinCss).toContain("--color-primary: #0f6cbd;");
+        expect(thamrinCss).toContain("--color-disabled: #a9a9a9;");
         expect(thamrinCss).toContain("--radius-box: 0.5rem;");
         expect(thamrinCss).toContain("@theme {");
         expect(thamrinCss).toContain("--font-sans:");
         expect(thamrinCss).toContain("--breakpoint-medium: 600px;");
         expect(thamrinCss).toContain("--breakpoint-expanded: 840px;");
 
+        const mypimclubCss = readFileSync(mypimclubCssPath, "utf8");
+        expect(mypimclubCss).toContain("--color-disabled: #757575;");
+        expect(mypimclubCss).toContain("--gradient-brand: linear-gradient(90deg, #d6a44d 33%, #edd185 67%);");
+        expect(mypimclubCss).toContain('[data-theme="mypimclub"]');
+        expect(mypimclubCss).toContain('"Poppins"');
+
         const themesCss = readFileSync(themesCssPath, "utf8");
         expect(themesCss).toContain('name: "thamrin";');
         expect(themesCss).toContain('name: "yamaha";');
         expect(themesCss).toContain('name: "honda";');
         expect(themesCss).toContain('name: "mypimclub";');
+        expect(themesCss).toContain('[data-theme="mypimclub"]');
+        expect(themesCss).toContain("--gradient-brand: linear-gradient(90deg, #d6a44d 33%, #edd185 67%);");
     });
 });

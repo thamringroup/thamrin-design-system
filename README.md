@@ -86,15 +86,20 @@ import 'package:thamrin_theme/thamrin_theme.dart';
 
 final corporateTheme = ThamrinTheme.light();
 final yamahaTheme = ThamrinTheme.light(brand: ThamrinBrand.yamaha);
-final mypimclubTheme = ThamrinTheme.fromBrand(ThamrinBrand.mypimclub);
+final mypimclubTheme = ThamrinTheme.fromBrand(
+  ThamrinBrand.mypimclub,
+  // Optional override when using google_fonts (no google_fonts dependency in thamrin_theme):
+  // fontFamily: GoogleFonts.poppins().fontFamily,
+);
 ```
 
 Inside widgets, access `ThemeExtension` tokens and ADR-0009 window size classes via `BuildContext` extensions:
 
 ```dart
-final spacing = context.thamrinSpacing; // xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48
-final radius = context.thamrinRadius;   // selector: 4, field: 4, box: 8
-final colors = context.thamrinColors;   // accent, info, success, warning, error
+final spacing = context.thamrinSpacing;     // xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48
+final radius = context.thamrinRadius;       // selector: 4, field: 4, box: 8
+final colors = context.thamrinColors;       // accent, info, success, warning, error, disabled
+final gradients = context.thamrinGradients; // optional brand gradient (e.g. mypimclub gold)
 final sizeClass = context.thamrinWindowSizeClass; // compact (<600), medium (600-839), expanded (>=840)
 ```
 
