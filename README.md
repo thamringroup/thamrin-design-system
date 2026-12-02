@@ -1,8 +1,6 @@
 # thamrin-design-system
 
-Thamrin Group Design System (ADR-0012): single source of truth for **colors, typography, spacing, radii, elevation, and ADR-0009 adaptive breakpoints**, compiled from W3C Design Tokens (`tokens/`) via Style Dictionary v4 for **Web** (Tailwind CSS v4 + daisyUI 5) and **Flutter** (Material 3).
-
-> Phase 1 delivers **tokens and themes only** (no cross-platform runtime UI component library).
+Thamrin Group Design System (ADR-0012): single source of truth for **colors, typography, spacing, radii, elevation, ADR-0009 adaptive breakpoints, and shared UI components**, compiled from W3C Design Tokens (`tokens/`) via Style Dictionary v4 for **Web** (React + Tailwind CSS v4 + daisyUI 5) and **Flutter** (`material_ui` + ADR-0009).
 
 ---
 
@@ -13,8 +11,10 @@ Thamrin Group Design System (ADR-0012): single source of truth for **colors, typ
 Install directly from a pinned Git tag:
 
 ```bash
-pnpm add github:thamringroup/thamrin-design-system#v0.1.0
+pnpm add github:thamringroup/thamrin-design-system#v0.2.0
 ```
+
+> `react` and `react-dom` (`^18.0.0 || ^19.0.0`) are optional `peerDependencies`. CSS-only and TypeScript-token-only consumers do not need React installed.
 
 ### CSS Setup (`app/styles/app.css`)
 
@@ -61,6 +61,48 @@ const primaryColor = thamrinTheme.colors.primary; // "#0f6cbd"
 const mediumBreakpointPx = thamrinBreakpoints.mediumMin; // 600
 ```
 
+### React Components (`@thamringroup/design-system/react`)
+
+Available components:
+
+- `ThamrinButton` — `primary`, `secondary`, `outline`, `ghost`, `error`/`destructive` variants; `sm`/`md`/`lg` sizes; `loading` spinner and semantic `--color-disabled` support
+- `ThamrinInput` — label, hint, accessible `role="alert"` error, `prefix`/`suffix` adornments, `disabled` and `readOnly` states
+- `ThamrinCard` — token-backed radius/elevation, header (`title`, `subtitle`, `actions`), `footer`, and keyboard-accessible interactive variant
+- `ThamrinBadge` — `neutral`, `info`, `success`, `warning`, `error` semantic variants with `sm`/`md` sizes and `outline` mode
+- `ThamrinEmptyState`, `ThamrinErrorState` — icon, title, description, primary/retry actions
+- `ThamrinDialog`, `ThamrinConfirmDialog` — accessible modal dialogs (`Escape`/backdrop dismissal, scrollable body)
+- `ThamrinPageHeader`, `ThamrinAppShell` — responsive shell using ADR-0009 `expanded:` (`840px`) drawer breakpoint and custom `renderNavLink` support for React Router
+
+```tsx
+import {
+    ThamrinAppShell,
+    ThamrinBadge,
+    ThamrinButton,
+    ThamrinCard,
+    ThamrinConfirmDialog,
+    ThamrinInput,
+    ThamrinPageHeader,
+} from "@thamringroup/design-system/react";
+
+export function ExamplePage() {
+    return (
+        <ThamrinAppShell
+            brand="Thamrin Portal"
+            navItems={[{ id: "home", label: "Dashboard", href: "/", active: true }]}
+        >
+            <ThamrinPageHeader
+                title="Sales Inquiries"
+                subtitle="Active pipeline"
+                actions={<ThamrinButton size="sm">New Inquiry</ThamrinButton>}
+            />
+            <ThamrinCard title="Lead Details" actions={<ThamrinBadge variant="success">Active</ThamrinBadge>}>
+                <ThamrinInput label="Customer Name" placeholder="Enter full name" />
+            </ThamrinCard>
+        </ThamrinAppShell>
+    );
+}
+```
+
 ---
 
 ## Flutter Usage (`thamrin_theme`)
@@ -74,9 +116,11 @@ dependencies:
     thamrin_theme:
         git:
             url: https://github.com/thamringroup/thamrin-design-system.git
-            ref: v0.1.0
+            ref: v0.2.0
             path: packages/flutter
 ```
+
+> **Compatibility note (`package:material_ui` vs `package:flutter/material.dart`):** `thamrin_theme` targets Dart `>=3.13.0 <4.0.0`, Flutter `>=3.47.0`, and `material_ui: >=1.10.0 <2.0.0`. Apps already using `package:material_ui/material_ui.dart` (such as `salesinquiries`) adopt `thamrin_theme` directly. Apps still importing `package:flutter/material.dart` (such as `driver`) must migrate UI imports to `package:material_ui/material_ui.dart` (and wrap any remaining legacy third-party widgets in `MaterialUiCompatibilityBridge`) because `ThemeData` and `MaterialApp` from `material_ui` are distinct from legacy `flutter/material.dart`.
 
 ### Theme & Extensions Setup
 
@@ -102,6 +146,60 @@ final colors = context.thamrinColors;       // accent, info, success, warning, e
 final gradients = context.thamrinGradients; // optional brand gradient (e.g. mypimclub gold)
 final sizeClass = context.thamrinWindowSizeClass; // compact (<600), medium (600-839), expanded (>=840)
 ```
+
+### Flutter Components (`package:thamrin_theme/components.dart`)
+
+Phase 2 widgets are available from `package:thamrin_theme/components.dart` (and re-exported by `package:thamrin_theme/thamrin_theme.dart`):
+
+- `ThamrinButton` (`ThamrinButtonVariant`, `ThamrinButtonSize`)
+- `ThamrinTextField`
+- `ThamrinCard` (`ThamrinCardElevation`)
+- `ThamrinBadge` (`ThamrinBadgeVariant`, `ThamrinBadgeSize`)
+- `ThamrinEmptyState`, `ThamrinErrorState`
+- `ThamrinDialog`, `showThamrinDialog`, `showThamrinConfirmDialog` (ADR-0009 constraint-safe scrollable dialogs)
+- `ThamrinPageHeader`, `ThamrinNavDestination`, `ThamrinAdaptiveScaffold` (ADR-0009 `LayoutBuilder` switch from `NavigationBar` `<600dp` to `NavigationRail` `>=600dp`, preserving body widget state)
+
+```dart
+import 'package:material_ui/material_ui.dart';
+import 'package:thamrin_theme/components.dart';
+import 'package:thamrin_theme/thamrin_theme.dart';
+
+Widget buildShell(BuildContext context, int index, ValueChanged<int> onSelect) {
+  return ThamrinAdaptiveScaffold(
+    selectedIndex: index,
+    onDestinationSelected: onSelect,
+    destinations: const <ThamrinNavDestination>[
+      ThamrinNavDestination(label: 'Home', icon: Icon(Icons.home_outlined)),
+      ThamrinNavDestination(label: 'Orders', icon: Icon(Icons.list_alt)),
+    ],
+    body: Column(
+      children: <Widget>[
+        const ThamrinPageHeader(
+          title: 'Sales Inquiries',
+          subtitle: 'Active pipeline',
+          actions: <Widget>[
+            ThamrinBadge(label: 'Live', variant: ThamrinBadgeVariant.success),
+          ],
+        ),
+        Expanded(
+          child: Center(
+            child: ThamrinButton(
+              label: 'Confirm Action',
+              onPressed: () => showThamrinConfirmDialog(
+                context: context,
+                title: 'Confirm',
+                message: 'Proceed with submission?',
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+```
+
+A lightweight preview gallery app lives under [`packages/flutter/example/`](packages/flutter/example/lib/main.dart).
 
 ---
 
@@ -139,6 +237,7 @@ Flutter checks:
 ```bash
 cd packages/flutter
 flutter pub get
+dart format --output=none --set-exit-if-changed .
 dart analyze --fatal-infos
 flutter test
 ```

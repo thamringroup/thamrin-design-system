@@ -26,7 +26,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build design tokens
+      - name: Build design tokens and React package
         run: pnpm build
 
       - name: Verify generated outputs are committed
@@ -67,3 +67,10 @@ jobs:
 
       - name: Run Flutter tests
         run: flutter test
+
+      - name: Verify Flutter example app
+        working-directory: packages/flutter/example
+        run: |
+          flutter pub get
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
