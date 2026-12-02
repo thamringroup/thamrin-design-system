@@ -1,11 +1,18 @@
 # AGENTS.md — thamrin-design-system
 
-Central Thamrin Group Design System repository (ADR-0012). Provides W3C design tokens and compiled platform theme packages for Web (Tailwind CSS v4 + daisyUI 5) and Flutter (Material 3).
+Central Thamrin Group Design System repository (ADR-0012). Provides W3C design tokens, compiled platform theme packages, and Phase 2 shared UI components for **Web** (React + Tailwind CSS v4 + daisyUI 5) and **Flutter** (`material_ui` + ADR-0009 adaptive layouts).
 
-## Scope (Phase 1)
+## Scope
 
-- **Tokens + Theme only:** Colors, typography (`Inter`), 4px spacing scale, radii, elevation, and ADR-0009 adaptive breakpoints (`<600`, `600–839`, `>=840`).
-- **Out of scope:** Cross-platform runtime UI component libraries. Web apps use idiomatic TSX + Tailwind v4 / daisyUI 5 utility classes; Flutter apps use idiomatic Material 3 widgets.
+- **Phase 1 (Tokens + Themes):** Colors, typography (`Inter`), 4px spacing scale, radii, elevation, and ADR-0009 adaptive breakpoints (`<600`, `600–839`, `>=840`).
+- **Phase 2 (Component Library):** Token-driven, accessible core components on Web (`@thamringroup/design-system/react`) and Flutter (`package:thamrin_theme/components.dart`, also re-exported from `package:thamrin_theme/thamrin_theme.dart`):
+    - `ThamrinButton`
+    - `ThamrinInput` (Web) / `ThamrinTextField` (Flutter)
+    - `ThamrinCard`
+    - `ThamrinBadge`
+    - `ThamrinEmptyState`, `ThamrinErrorState`
+    - `ThamrinDialog`, `ThamrinConfirmDialog` (Web) / `showThamrinDialog`, `showThamrinConfirmDialog` (Flutter)
+    - `ThamrinPageHeader`, `ThamrinAppShell` (Web) / `ThamrinAdaptiveScaffold` (Flutter)
 
 ## Public-Repo Safety Rules
 
@@ -19,14 +26,14 @@ This repository (`thamringroup/thamrin-design-system`) is **public** so GitHub t
 - `tokens/core/` — W3C Design Tokens JSON (`colors.json`, `typography.json`, `spacing.json`, `radius.json`, `elevation.json`, `breakpoints.json`)
 - `tokens/brands/` — Brand semantic overrides (`thamrin.json` corporate baseline + verified brand overrides)
 - `build/build-tokens.mjs` — Style Dictionary v4 compiler generating Web CSS/TS and Flutter Dart tokens
-- `packages/web/` — Generated Web CSS (`dist/thamrin.css`, `dist/themes.css`, `dist/brands/*.css`) and typed TypeScript tokens (`src/tokens.ts`, `dist/tokens.js`, `dist/tokens.d.ts`)
-- `packages/flutter/` — Flutter `thamrin_theme` package (`ThamrinTokens`, `ThamrinBreakpoints`, `ThamrinTheme`, and `ThemeExtension`s)
-- `tests/` — Vitest verification suite for Web token outputs
+- `packages/web/` — Generated Web CSS (`dist/thamrin.css`, `dist/themes.css`, `dist/brands/*.css`), typed TypeScript tokens (`src/tokens.ts`, `dist/tokens.js`, `dist/tokens.d.ts`), and React components (`src/react/*`, compiled to `dist/react/*`)
+- `packages/flutter/` — Flutter `thamrin_theme` package (`ThamrinTokens`, `ThamrinBreakpoints`, `ThamrinTheme`, `ThemeExtension`s, and Phase 2 widgets under `lib/src/components/`), plus `example/` gallery app
+- `tests/` — Vitest verification suite for Web tokens and React components
 
 ## Toolchain & Verification
 
 - Use `pnpm` and **Biome** for JS/TS/CSS/JSON (`never` create `package-lock.json` or `yarn.lock`).
-- Generated files under `packages/web/` and `packages/flutter/lib/src/generated/` are **committed** so Git-tag consumers require no build step. Always re-run `pnpm build` after editing `tokens/`.
+- Generated files under `packages/web/dist/` and `packages/flutter/lib/src/generated/` are **committed** so Git-tag consumers require no build step. Always re-run `pnpm build` after editing `tokens/` or `packages/web/src/`.
 
 Run before opening a PR:
 

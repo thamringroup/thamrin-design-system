@@ -123,51 +123,48 @@ void main() {
       expect(radius.boxBorderRadius, BorderRadius.circular(8.0));
     });
 
-    test(
-      'fromBrand() selects native brightness, gradient, disabled, and fontFamily',
-      () {
-        final mypimTheme = ThamrinTheme.fromBrand(ThamrinBrand.mypimclub);
-        expect(mypimTheme.brightness, Brightness.dark);
-        expect(mypimTheme.colorScheme.primary, const Color(0xFFD6A44D));
-        expect(mypimTheme.scaffoldBackgroundColor, const Color(0xFF000000));
-        expect(mypimTheme.disabledColor, const Color(0xFF757575));
-        expect(
-          mypimTheme.extension<ThamrinSemanticColors>()?.disabled,
-          const Color(0xFF757575),
-        );
-        expect(mypimTheme.textTheme.bodyMedium?.fontFamily, 'Poppins');
+    test('fromBrand() selects native brightness, gradient, disabled, and fontFamily', () {
+      final mypimTheme = ThamrinTheme.fromBrand(ThamrinBrand.mypimclub);
+      expect(mypimTheme.brightness, Brightness.dark);
+      expect(mypimTheme.colorScheme.primary, const Color(0xFFD6A44D));
+      expect(mypimTheme.scaffoldBackgroundColor, const Color(0xFF000000));
+      expect(mypimTheme.disabledColor, const Color(0xFF757575));
+      expect(
+        mypimTheme.extension<ThamrinSemanticColors>()?.disabled,
+        const Color(0xFF757575),
+      );
+      expect(mypimTheme.textTheme.bodyMedium?.fontFamily, 'Poppins');
 
-        final mypimGradients = mypimTheme.extension<ThamrinGradients>();
-        expect(mypimGradients, isNotNull);
-        expect(mypimGradients!.brand?.colors, const <Color>[
-          Color(0xFFD6A44D),
-          Color(0xFFEDD185),
-        ]);
-        expect(mypimGradients.brand?.stops, const <double>[0.33, 0.67]);
+      final mypimGradients = mypimTheme.extension<ThamrinGradients>();
+      expect(mypimGradients, isNotNull);
+      expect(mypimGradients!.brand?.colors, const <Color>[
+        Color(0xFFD6A44D),
+        Color(0xFFEDD185),
+      ]);
+      expect(mypimGradients.brand?.stops, const <double>[0.33, 0.67]);
 
-        final customFontTheme = ThamrinTheme.fromBrand(
-          ThamrinBrand.mypimclub,
-          fontFamily: 'Poppins_regular',
-        );
-        expect(
-          customFontTheme.textTheme.bodyMedium?.fontFamily,
-          'Poppins_regular',
-        );
+      final customFontTheme = ThamrinTheme.fromBrand(
+        ThamrinBrand.mypimclub,
+        fontFamily: 'Poppins_regular',
+      );
+      expect(
+        customFontTheme.textTheme.bodyMedium?.fontFamily,
+        'Poppins_regular',
+      );
 
-        final mypimLight = ThamrinTheme.light(
-          brand: ThamrinBrand.mypimclub,
-          fontFamily: 'CustomFont',
-        );
-        expect(mypimLight.brightness, Brightness.light);
-        expect(mypimLight.colorScheme.primary, const Color(0xFFD6A44D));
-        expect(mypimLight.colorScheme.surface, const Color(0xFFFFFFFF));
-        expect(mypimLight.textTheme.bodyMedium?.fontFamily, 'CustomFont');
-        expect(
-          mypimLight.extension<ThamrinGradients>()?.brand?.colors,
-          const <Color>[Color(0xFFD6A44D), Color(0xFFEDD185)],
-        );
-      },
-    );
+      final mypimLight = ThamrinTheme.light(
+        brand: ThamrinBrand.mypimclub,
+        fontFamily: 'CustomFont',
+      );
+      expect(mypimLight.brightness, Brightness.light);
+      expect(mypimLight.colorScheme.primary, const Color(0xFFD6A44D));
+      expect(mypimLight.colorScheme.surface, const Color(0xFFFFFFFF));
+      expect(mypimLight.textTheme.bodyMedium?.fontFamily, 'CustomFont');
+      expect(
+        mypimLight.extension<ThamrinGradients>()?.brand?.colors,
+        const <Color>[Color(0xFFD6A44D), Color(0xFFEDD185)],
+      );
+    });
 
     testWidgets(
       'BuildContext extensions resolve theme tokens and breakpoints',
