@@ -41,6 +41,9 @@ jobs:
       - name: Run tests
         run: pnpm test
 
+      - name: Build Storybook
+        run: pnpm --filter @thamringroup/storybook build-storybook
+
   flutter:
     name: Flutter Theme Package
     runs-on: ubuntu-latest
@@ -74,3 +77,11 @@ jobs:
           flutter pub get
           dart format --output=none --set-exit-if-changed .
           dart analyze --fatal-infos
+
+      - name: Verify Flutter Widgetbook app
+        working-directory: apps/widgetbook
+        run: |
+          flutter pub get
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          flutter test

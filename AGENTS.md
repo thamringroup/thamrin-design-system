@@ -28,6 +28,8 @@ This repository (`thamringroup/thamrin-design-system`) is **public** so GitHub t
 - `build/build-tokens.mjs` — Style Dictionary v4 compiler generating Web CSS/TS and Flutter Dart tokens
 - `packages/web/` — Generated Web CSS (`dist/thamrin.css`, `dist/themes.css`, `dist/brands/*.css`), typed TypeScript tokens (`src/tokens.ts`, `dist/tokens.js`, `dist/tokens.d.ts`), and React components (`src/react/*`, compiled to `dist/react/*`)
 - `packages/flutter/` — Flutter `thamrin_theme` package (`ThamrinTokens`, `ThamrinBreakpoints`, `ThamrinTheme`, `ThemeExtension`s, and Phase 2 widgets under `lib/src/components/`), plus `example/` gallery app
+- `apps/storybook/` — Isolated Web Storybook (`@storybook/react-vite`) workspace catalog for design tokens and React components (never add Storybook packages to root `dependencies` or `peerDependencies`)
+- `apps/widgetbook/` — Isolated Flutter `widgetbook` app for `thamrin_theme` tokens, brand themes, ADR-0009 viewports, and Phase 2 widgets (never add `widgetbook` to `packages/flutter/pubspec.yaml`)
 - `tests/` — Vitest verification suite for Web tokens and React components
 
 ## Toolchain & Verification
@@ -43,12 +45,19 @@ git diff --exit-code
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm build:storybook
 ```
 
 For Flutter:
 
 ```bash
 cd packages/flutter
+flutter pub get
+dart format --output=none --set-exit-if-changed .
+dart analyze --fatal-infos
+flutter test
+
+cd ../../apps/widgetbook
 flutter pub get
 dart format --output=none --set-exit-if-changed .
 dart analyze --fatal-infos

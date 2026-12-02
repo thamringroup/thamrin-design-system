@@ -203,6 +203,31 @@ A lightweight preview gallery app lives under [`packages/flutter/example/`](pack
 
 ---
 
+## Interactive Catalogs (Storybook & Widgetbook)
+
+Both catalogs live in isolated workspace apps (`apps/storybook/` and `apps/widgetbook/`) so consumer installs (`@thamringroup/design-system` and `thamrin_theme`) remain free of catalog dependencies.
+
+### Web Storybook (`apps/storybook/`)
+
+Includes a brand toolbar switcher (`thamrin`, `yamaha`, `honda`, `mypimclub`), W3C design token docs, and interactive stories for all Phase 2 React components:
+
+```bash
+pnpm storybook          # Start local Storybook dev server on http://localhost:6006
+pnpm build:storybook    # Build static Storybook to apps/storybook/storybook-static/
+```
+
+### Flutter Widgetbook (`apps/widgetbook/`)
+
+Showcases `thamrin_theme` tokens and all Phase 2 widgets across all 4 brand themes, ADR-0009 adaptive viewports (`<600dp`, `600–839dp`, `>=840dp`), and text scaling:
+
+```bash
+cd apps/widgetbook
+flutter pub get
+flutter run             # Or: flutter run -d chrome / windows / emulator
+```
+
+---
+
 ## Multi-Brand Overrides
 
 Core tokens live in `tokens/core/` and the corporate baseline lives in `tokens/brands/thamrin.json`. Brand files under `tokens/brands/<brand>.json` only override verified brand tokens and inherit spacing, typography, radii, elevation, breakpoints, and un-overridden semantic colors automatically.
@@ -230,12 +255,19 @@ pnpm build
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm build:storybook
 ```
 
 Flutter checks:
 
 ```bash
 cd packages/flutter
+flutter pub get
+dart format --output=none --set-exit-if-changed .
+dart analyze --fatal-infos
+flutter test
+
+cd ../../apps/widgetbook
 flutter pub get
 dart format --output=none --set-exit-if-changed .
 dart analyze --fatal-infos

@@ -53,7 +53,9 @@
     "scripts": {
         "build": "node build/build-tokens.mjs && tsc -p packages/web/tsconfig.json && biome check --write packages/web/src packages/web/dist",
         "build:tokens": "node build/build-tokens.mjs",
-        "typecheck": "tsc --noEmit",
+        "storybook": "pnpm --filter @thamringroup/storybook storybook",
+        "build:storybook": "pnpm --filter @thamringroup/storybook build-storybook",
+        "typecheck": "tsc --noEmit && pnpm --filter @thamringroup/storybook typecheck",
         "lint": "biome check .",
         "lint:fix": "biome check --write .",
         "format": "biome format --write .",
