@@ -86,12 +86,10 @@ void main() {
       await tester.tap(find.text('Primary'));
       expect(tapped, 1);
 
-      // Loading button shows spinner and ignores taps.
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       await tester.tap(find.text('Saving'));
       expect(tapped, 1);
 
-      // Disabled button resolves accessible onSurface disabled roles.
       final disabledButton = tester.widget<FilledButton>(
         find.ancestor(
           of: find.text('Disabled'),
@@ -159,7 +157,6 @@ void main() {
       );
       expect(controller.text, 'Budi');
 
-      // ReadOnly field ignores text input.
       await tester.enterText(
         find.widgetWithText(TextFormField, 'ReadOnly Field'),
         'Changed',
@@ -341,7 +338,6 @@ void main() {
           );
         }
 
-        // 1. Compact (<600dp): NavigationBar visible, NavigationRail absent.
         tester.view.physicalSize = const Size(400, 800);
         await tester.pumpWidget(buildApp());
         expect(find.byType(NavigationBar), findsOneWidget);
@@ -352,7 +348,6 @@ void main() {
         await tester.pump();
         expect(find.text('Count: 1'), findsOneWidget);
 
-        // 2. Medium (600-839dp): NavigationRail (not extended) visible, state preserved.
         tester.view.physicalSize = const Size(700, 900);
         await tester.pumpWidget(buildApp());
         expect(find.byType(NavigationBar), findsNothing);
@@ -362,7 +357,6 @@ void main() {
         expect(mediumRail.extended, isFalse);
         expect(find.text('Count: 1'), findsOneWidget);
 
-        // 3. Expanded (>=840dp): NavigationRail extended, state preserved.
         tester.view.physicalSize = const Size(1024, 900);
         await tester.pumpWidget(buildApp());
         final expandedRail = tester.widget<NavigationRail>(
@@ -371,7 +365,6 @@ void main() {
         expect(expandedRail.extended, isTrue);
         expect(find.text('Count: 1'), findsOneWidget);
 
-        // 4. Back to Compact: state still preserved.
         tester.view.physicalSize = const Size(360, 800);
         await tester.pumpWidget(buildApp());
         expect(find.byType(NavigationBar), findsOneWidget);

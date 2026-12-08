@@ -26,10 +26,6 @@ abstract final class ThamrinTheme {
   }
 
   /// Builds a light Material 3 [ThemeData] for [brand].
-  ///
-  /// For dark-native brands (such as [ThamrinBrand.mypimclub]), light corporate
-  /// neutral surfaces from [ThamrinTokens.thamrin] are preserved while retaining
-  /// the brand's primary, secondary, accent, disabled, font, and gradient tokens.
   static ThemeData light({
     ThamrinBrand brand = ThamrinBrand.thamrin,
     PageTransitionsTheme? pageTransitionsTheme,
@@ -72,10 +68,7 @@ abstract final class ThamrinTheme {
       brightness: Brightness.light,
     );
     final colorScheme = _applyPalette(seedScheme, palette).copyWith(
-      // Decorative hairlines (cards, dialogs, dividers) use the corporate
-      // `base-300` border, matching Web `border-base-300`. Interactive control
-      // borders keep the Material 3 seed `outline`, which meets WCAG 1.4.11
-      // (>= 3:1) against every Thamrin surface.
+      // Keep seeded outline (>= 3:1); use base-300 only for outlineVariant hairlines.
       outlineVariant: palette.base300,
     );
 
@@ -130,9 +123,7 @@ abstract final class ThamrinTheme {
             brandGradient: raw.brandGradient,
           );
 
-    // Dark themes keep the Material 3 seed `outline` and `outlineVariant`.
-    // Dark brand palettes (such as `mypimclub`) can share `base-200` and
-    // `base-300`, so `base-300` is not a visible hairline on `base-200`.
+    // Keep seeded outlineVariant: dark palettes can have base200 == base300.
     final colorScheme = _applyPalette(seedScheme, palette);
 
     return _buildThemeData(
@@ -144,13 +135,6 @@ abstract final class ThamrinTheme {
     );
   }
 
-  /// Maps Thamrin palette roles onto a seeded [ColorScheme].
-  ///
-  /// Every `surfaceContainer*` role is mapped so stock Material 3 widgets never
-  /// fall back to unrelated seeded cool-gray surfaces. Raised surfaces
-  /// (dialogs, date pickers, search bars use `surfaceContainerHigh`) resolve to
-  /// `base-100`, matching Web `modal-box` / dropdown `bg-base-100` and
-  /// `ThamrinDialog`.
   static ColorScheme _applyPalette(
     ColorScheme seedScheme,
     ThamrinPalette palette,
@@ -167,6 +151,7 @@ abstract final class ThamrinTheme {
       surfaceContainerLowest: palette.base100,
       surfaceContainerLow: palette.base200,
       surfaceContainer: palette.base300,
+      // Dialogs/menus use surfaceContainerHigh; keep them on base-100.
       surfaceContainerHigh: palette.base100,
       surfaceContainerHighest: palette.base300,
       error: palette.error,
@@ -240,9 +225,6 @@ abstract final class ThamrinTheme {
         style: FilledButton.styleFrom(shape: selectorShape),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
-        // ElevatedButton is a secondary-emphasis action. Paint it on
-        // `base-100` with an accessible `outline` border so it never renders
-        // as a near-invisible `base-200` chip on white pages or dialogs.
         style:
             ElevatedButton.styleFrom(
               backgroundColor: colorScheme.surface,
@@ -267,8 +249,7 @@ abstract final class ThamrinTheme {
           shape: selectorShape,
         ),
       ),
-      // Shape only: variant colors (`IconButton.filled`, `.filledTonal`,
-      // `.outlined`, standard) keep their Material 3 color roles.
+      // Shape only so IconButton variants keep their Material 3 color roles.
       iconButtonTheme: const IconButtonThemeData(
         style: ButtonStyle(
           shape: WidgetStatePropertyAll<OutlinedBorder>(CircleBorder()),

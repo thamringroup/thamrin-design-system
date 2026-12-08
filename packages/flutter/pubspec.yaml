@@ -1,6 +1,6 @@
 name: thamrin_theme
 description: Thamrin Group Design System tokens, adaptive breakpoints, ThemeExtensions, Material 3 themes, and Phase 2 components.
-version: 0.3.0
+version: 0.3.1
 publish_to: none
 
 environment:
