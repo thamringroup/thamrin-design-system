@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thamrin_theme/thamrin_theme.dart';
 
-/// WCAG 2.x contrast ratio between two opaque colors.
 double _contrast(Color a, Color b) {
   final la = a.computeLuminance();
   final lb = b.computeLuminance();
@@ -11,7 +10,6 @@ double _contrast(Color a, Color b) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-/// Every brand in both modes: (description, theme).
 final List<(String, ThemeData)> _allThemes = <(String, ThemeData)>[
   for (final brand in ThamrinBrand.values) ...<(String, ThemeData)>[
     ('${brand.name} light', ThamrinTheme.light(brand: brand)),
@@ -209,7 +207,6 @@ void main() {
         expect(text.foregroundColor?.resolve(enabled), scheme.primary);
         expect(text.shape?.resolve(enabled), isA<RoundedRectangleBorder>());
 
-        // Shape only: IconButton variants keep their M3 color roles.
         final icon = theme.iconButtonTheme.style!;
         expect(icon.foregroundColor, isNull);
         expect(icon.backgroundColor, isNull);
@@ -338,8 +335,6 @@ void main() {
           expect(filled.onPressed, isNull);
           expect(filled.onLongPress, isNull);
 
-          // The underlying button is disabled while loading, yet resolves the
-          // active primary pair.
           expect(
             style.backgroundColor!.resolve(disabledStates),
             scheme.primary,

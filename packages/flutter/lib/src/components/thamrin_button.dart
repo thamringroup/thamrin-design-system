@@ -9,13 +9,6 @@ enum ThamrinButtonVariant { primary, secondary, outline, ghost, destructive }
 enum ThamrinButtonSize { sm, md, lg }
 
 /// Token-driven Material 3 action button supporting loading and disabled states.
-///
-/// * Disabled filled variants paint an `onSurface` 12% container with an
-///   `onSurface` 70% label, which keeps the label at WCAG >= 4.5:1 against the
-///   container for every Thamrin brand in light and dark mode.
-/// * Loading keeps the active variant colors (the spinner uses the active
-///   foreground) so a loading primary action still reads as primary. Taps,
-///   long presses, and keyboard activation are blocked while loading.
 class ThamrinButton extends StatelessWidget {
   const ThamrinButton({
     this.label,
@@ -45,11 +38,7 @@ class ThamrinButton extends StatelessWidget {
   final Widget? trailingIcon;
   final String? semanticLabel;
 
-  /// Alpha of `colorScheme.onSurface` used for disabled filled containers.
   static const double disabledContainerAlpha = 0.12;
-
-  /// Alpha of `colorScheme.onSurface` used for disabled labels, icons, and
-  /// outline borders.
   static const double disabledContentAlpha = 0.7;
 
   @override
@@ -122,8 +111,7 @@ class ThamrinButton extends StatelessWidget {
         variant == ThamrinButtonVariant.secondary ||
         variant == ThamrinButtonVariant.destructive;
 
-    // While loading, the button is non-interactive (`onPressed: null`) but
-    // keeps its active colors instead of the disabled palette.
+    // Loading passes onPressed: null but keeps active variant colors.
     bool isDisabled(Set<WidgetState> states) =>
         !loading && states.contains(WidgetState.disabled);
 

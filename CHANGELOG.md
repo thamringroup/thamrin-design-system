@@ -2,6 +2,11 @@
 
 All notable changes to this repository are documented here. Versions match the Git tags that consumers pin (`#vX.Y.Z` for pnpm, `ref: vX.Y.Z` for `flutter pub get`).
 
+## 0.3.1 (Flutter `thamrin_theme`)
+
+- Trimmed redundant doc and inline comments across `thamrin_theme` and its test suite; no runtime or API changes.
+- Added [ADR-0001](docs/adr/0001-thamrin-compatibility-bridge.md) documenting `ThamrinCompatibilityBridge`.
+
 ## 0.3.0 (Flutter `thamrin_theme`)
 
 Web packages are unchanged in this release.

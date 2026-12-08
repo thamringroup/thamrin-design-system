@@ -1,6 +1,4 @@
-// This bridge exists to theme legacy `package:flutter/material.dart` widgets,
-// so it must reference the deprecated legacy Material library and its
-// localization delegates.
+// ADR: docs/adr/0001-thamrin-compatibility-bridge.md
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart' as legacy;
@@ -8,67 +6,22 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:material_ui/material_ui.dart' as modern;
 
-/// Thamrin replacement for `material_ui`'s `MaterialUiCompatibilityBridge`.
-///
-/// Wraps [child] in a legacy `package:flutter/material.dart` `Theme` built
-/// from the ambient `material_ui` [modern.ThemeData] (see [legacyThemeOf]),
-/// and provides legacy Material/Cupertino localizations, so legacy widgets
-/// (third-party packages still importing `flutter/material.dart`) render with
-/// Thamrin colors, component themes, and fonts.
-///
-/// Unlike `MaterialUiCompatibilityBridge`, this bridge forwards the modern
-/// [modern.ThemeData.iconTheme]. The legacy `Theme` installs a widgets-level
-/// `IconTheme` that `material_ui` widgets below the bridge also read. With the
-/// legacy default icon color object, `material_ui`'s `IconButton` treats the
-/// ambient color as explicit and paints black87 icons: for example
-/// `IconButton.filled` stops using `colorScheme.onPrimary`. Forwarding the
-/// modern `iconTheme` keeps `material_ui` `IconButton` variants on their
-/// Material 3 color roles.
-///
-/// Recommended app-wide usage:
-///
-/// ```dart
-/// MaterialApp(
-///   theme: ThamrinTheme.light(),
-///   builder: (context, child) => ThamrinCompatibilityBridge(child: child!),
-///   home: const HomePage(),
-/// )
-/// ```
+/// Themes legacy `flutter/material.dart` widgets from the ambient `material_ui` theme.
 class ThamrinCompatibilityBridge extends StatelessWidget {
-  /// Creates a [ThamrinCompatibilityBridge].
   const ThamrinCompatibilityBridge({
     required this.child,
     this.delegates,
     super.key,
   });
 
-  /// The widget below this widget in the tree.
   final Widget child;
-
-  /// Localization delegates for legacy widgets.
-  ///
-  /// Defaults to `GlobalCupertinoLocalizations.delegate`,
-  /// `GlobalMaterialLocalizations.delegate`, and
-  /// `GlobalWidgetsLocalizations.delegate`.
   final List<LocalizationsDelegate<dynamic>>? delegates;
 
   static final Expando<legacy.ThemeData> _cache = Expando<legacy.ThemeData>(
     'ThamrinCompatibilityBridge.legacyThemeOf',
   );
 
-  /// Maps a `material_ui` [modern.ThemeData] (such as `ThamrinTheme.light()`)
-  /// to an equivalent legacy `package:flutter/material.dart` `ThemeData`.
-  ///
-  /// Mapped: `colorScheme`, `textTheme`, `iconTheme`, `platform`,
-  /// `visualDensity`, `scaffoldBackgroundColor`, `canvasColor`, `cardColor`,
-  /// `dividerColor`, `disabledColor`, `appBarTheme`, `cardTheme`,
-  /// `dialogTheme`, `inputDecorationTheme`, `filledButtonTheme`,
-  /// `elevatedButtonTheme`, `outlinedButtonTheme`, `textButtonTheme`, and
-  /// `iconButtonTheme`.
-  ///
-  /// Not mapped (their types are Material-library specific and legacy defaults
-  /// apply): `ThemeExtension`s, `pageTransitionsTheme`, and button
-  /// `splashFactory`.
+  /// Maps a `material_ui` [modern.ThemeData] to a legacy `flutter/material.dart` `ThemeData`.
   static legacy.ThemeData legacyThemeOf(modern.ThemeData theme) {
     return _cache[theme] ??= _mapTheme(theme);
   }
@@ -165,8 +118,7 @@ class ThamrinCompatibilityBridge extends StatelessWidget {
         labelMedium: textTheme.labelMedium,
         labelSmall: textTheme.labelSmall,
       ),
-      // Keep the `material_ui` icon color object: `material_ui` IconButton
-      // compares it with `identical` to detect the default icon color.
+      // Preserve identity: material_ui IconButton checks icon color via identical().
       iconTheme: theme.iconTheme,
       scaffoldBackgroundColor: theme.scaffoldBackgroundColor,
       canvasColor: theme.canvasColor,
@@ -345,8 +297,6 @@ class ThamrinCompatibilityBridge extends StatelessWidget {
     );
   }
 
-  /// Converts outline, underline, and `none` input borders. Custom
-  /// [modern.InputBorder] subclasses fall back to legacy defaults (`null`).
   static legacy.InputBorder? _inputBorder(modern.InputBorder? border) {
     if (border == null) {
       return null;

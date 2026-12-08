@@ -116,7 +116,7 @@ dependencies:
     thamrin_theme:
         git:
             url: https://github.com/thamringroup/thamrin-design-system.git
-            ref: v0.3.0
+            ref: v0.3.1
             path: packages/flutter
 ```
 
@@ -166,7 +166,7 @@ MaterialApp(
 );
 ```
 
-The bridge maps the Thamrin `ThemeData` (color scheme, text theme, icon theme, and the app bar, card, dialog, input, filled/elevated/outlined/text/icon button themes) to a legacy `ThemeData`. It also forwards the modern `iconTheme`, which keeps `material_ui` `IconButton.filled` on `onPrimary` (with `MaterialUiCompatibilityBridge` it renders black87). `ThamrinCompatibilityBridge.legacyThemeOf(theme)` returns the mapped legacy `ThemeData` directly.
+The bridge maps the Thamrin `ThemeData` (color scheme, text theme, icon theme, and the app bar, card, dialog, input, filled/elevated/outlined/text/icon button themes) to a legacy `ThemeData`. It also forwards the modern `iconTheme`, which keeps `material_ui` `IconButton.filled` on `onPrimary` (with `MaterialUiCompatibilityBridge` it renders black87). `ThamrinCompatibilityBridge.legacyThemeOf(theme)` returns the mapped legacy `ThemeData` directly (see [ADR-0001](docs/adr/0001-thamrin-compatibility-bridge.md)).
 
 ### Flutter Components (`package:thamrin_theme/components.dart`)
 

@@ -1,5 +1,4 @@
-// These tests exercise legacy `package:flutter/material.dart` widgets through
-// the bridge, so they reference the deprecated legacy Material library.
+// Exercises legacy `flutter/material.dart` widgets through the bridge.
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart' as legacy;
@@ -89,8 +88,7 @@ void main() {
             body: Builder(
               builder: (context) {
                 legacyTheme = legacy.Theme.of(context);
-                // Legacy ink and input widgets need a legacy Material
-                // ancestor; material_ui's Scaffold provides a modern one.
+                // Legacy ink/input widgets require a legacy Material ancestor.
                 return legacy.Material(
                   type: legacy.MaterialType.transparency,
                   child: Column(
@@ -173,7 +171,6 @@ void main() {
       );
       expect(legacyTheme.iconButtonTheme.style?.foregroundColor, isNull);
 
-      // The legacy ElevatedButton paints the Thamrin base-100 surface.
       final legacyMaterial = tester.widget<legacy.Material>(
         find
             .descendant(
