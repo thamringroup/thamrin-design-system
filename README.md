@@ -239,12 +239,13 @@ pnpm build:storybook    # Build static Storybook to apps/storybook/storybook-sta
 
 ### Flutter Widgetbook (`apps/widgetbook/`)
 
-Showcases `thamrin_theme` tokens and all Phase 2 widgets across all 4 brand themes, ADR-0009 adaptive viewports (`<600dp`, `600–839dp`, `>=840dp`), and text scaling:
+Showcases `thamrin_theme` tokens and all Phase 2 widgets across all 4 brand themes, ADR-0009 adaptive viewports (`<600dp`, `600–839dp`, `>=840dp`), and text scaling. Flutter Web support is configured under `apps/widgetbook/web/`:
 
 ```bash
 cd apps/widgetbook
 flutter pub get
-flutter run             # Or: flutter run -d chrome / windows / emulator
+flutter run -d chrome   # Start local Widgetbook on Flutter Web (or: fvm flutter run -d chrome)
+flutter build web       # Build static Widgetbook bundle to apps/widgetbook/build/web/
 ```
 
 ---
@@ -293,4 +294,5 @@ flutter pub get
 dart format --output=none --set-exit-if-changed .
 dart analyze --fatal-infos
 flutter test
+flutter build web
 ```
