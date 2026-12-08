@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:material_ui/material_ui.dart';
 
 import '../generated/tokens.g.dart';
@@ -103,15 +104,60 @@ class ThamrinDialog extends StatelessWidget {
 }
 
 /// Shows an ADR-0009 compliant [ThamrinDialog] or custom dialog widget.
+///
+/// Set [useRootNavigator] to `false` to keep the dialog scoped to the nearest
+/// nested [Navigator] (for example, inside a shell route or Widgetbook viewport).
 Future<T?> showThamrinDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   bool barrierDismissible = true,
+  bool useRootNavigator = true,
 }) {
+  final targetNavigatorContext = Navigator.of(
+    context,
+    rootNavigator: useRootNavigator,
+  ).context;
+  final missingMaterialLocalizations =
+      Localizations.of<MaterialLocalizations>(
+        targetNavigatorContext,
+        MaterialLocalizations,
+      ) ==
+      null;
+  final callerLocalizations = missingMaterialLocalizations
+      ? Localizations.of<MaterialLocalizations>(context, MaterialLocalizations)
+      : null;
+  final callerLocale = missingMaterialLocalizations
+      ? Localizations.maybeLocaleOf(context)
+      : null;
+
   return showDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    builder: builder,
+    useRootNavigator: useRootNavigator,
+    builder: missingMaterialLocalizations
+        ? (dialogContext) {
+            final delegate = callerLocalizations != null
+                ? _CapturedMaterialLocalizationsDelegate(callerLocalizations)
+                : DefaultMaterialLocalizations.delegate;
+            final content = Builder(builder: builder);
+            if (Localizations.maybeLocaleOf(dialogContext) != null) {
+              return Localizations.override(
+                context: dialogContext,
+                locale: callerLocale,
+                delegates: <LocalizationsDelegate<dynamic>>[delegate],
+                child: content,
+              );
+            }
+            return Localizations(
+              locale: callerLocale ?? const Locale('en', 'US'),
+              delegates: <LocalizationsDelegate<dynamic>>[
+                delegate,
+                DefaultWidgetsLocalizations.delegate,
+              ],
+              child: content,
+            );
+          }
+        : builder,
   );
 }
 
@@ -125,10 +171,12 @@ Future<bool?> showThamrinConfirmDialog({
   String cancelLabel = 'Cancel',
   bool destructive = false,
   bool barrierDismissible = true,
+  bool useRootNavigator = true,
 }) {
   return showThamrinDialog<bool>(
     context: context,
     barrierDismissible: barrierDismissible,
+    useRootNavigator: useRootNavigator,
     builder: (dialogContext) => ThamrinDialog(
       title: title,
       maxWidth: 420,
@@ -154,4 +202,24 @@ Future<bool?> showThamrinConfirmDialog({
       ],
     ),
   );
+}
+
+class _CapturedMaterialLocalizationsDelegate
+    extends LocalizationsDelegate<MaterialLocalizations> {
+  const _CapturedMaterialLocalizationsDelegate(this.localizations);
+
+  final MaterialLocalizations localizations;
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<MaterialLocalizations> load(Locale locale) {
+    return SynchronousFuture<MaterialLocalizations>(localizations);
+  }
+
+  @override
+  bool shouldReload(_CapturedMaterialLocalizationsDelegate old) {
+    return old.localizations != localizations;
+  }
 }

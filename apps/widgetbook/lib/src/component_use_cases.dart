@@ -405,6 +405,7 @@ class _DialogPreview extends StatelessWidget {
           label: 'Open ThamrinDialog',
           onPressed: () => showThamrinDialog<void>(
             context: context,
+            useRootNavigator: false,
             builder: (dialogContext) => ThamrinDialog(
               icon: const Icon(Icons.assignment_ind_outlined),
               title: 'Assign Sales Representative',
@@ -457,6 +458,7 @@ class _ConfirmDialogPreviewState extends State<_ConfirmDialogPreview> {
   Future<void> _openConfirm({required bool destructive}) async {
     final confirmed = await showThamrinConfirmDialog(
       context: context,
+      useRootNavigator: false,
       title: destructive ? 'Delete Inquiry?' : 'Submit Inquiry?',
       message: destructive
           ? 'This action permanently removes the inquiry record.'
