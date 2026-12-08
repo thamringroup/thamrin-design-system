@@ -62,4 +62,5 @@ flutter pub get
 dart format --output=none --set-exit-if-changed .
 dart analyze --fatal-infos
 flutter test
+flutter build web
 ```
