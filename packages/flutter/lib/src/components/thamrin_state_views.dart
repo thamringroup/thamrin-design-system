@@ -41,7 +41,9 @@ class _ThamrinStateView extends StatelessWidget {
             decoration: BoxDecoration(
               color: colorScheme.surface,
               borderRadius: radius.boxBorderRadius,
-              border: Border.all(color: borderColor ?? colorScheme.outline),
+              border: Border.all(
+                color: borderColor ?? colorScheme.outlineVariant,
+              ),
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(

@@ -67,25 +67,17 @@ abstract final class ThamrinTheme {
           )
         : raw;
 
-    final colorScheme =
-        ColorScheme.fromSeed(
-          seedColor: palette.primary,
-          brightness: Brightness.light,
-        ).copyWith(
-          primary: palette.primary,
-          onPrimary: palette.primaryContent,
-          secondary: palette.secondary,
-          onSecondary: palette.secondaryContent,
-          tertiary: palette.accent,
-          onTertiary: palette.accentContent,
-          surface: palette.base100,
-          onSurface: palette.baseContent,
-          surfaceContainerLow: palette.base200,
-          surfaceContainer: palette.base300,
-          error: palette.error,
-          onError: palette.errorContent,
-          outline: palette.base300,
-        );
+    final seedScheme = ColorScheme.fromSeed(
+      seedColor: palette.primary,
+      brightness: Brightness.light,
+    );
+    final colorScheme = _applyPalette(seedScheme, palette).copyWith(
+      // Decorative hairlines (cards, dialogs, dividers) use the corporate
+      // `base-300` border, matching Web `border-base-300`. Interactive control
+      // borders keep the Material 3 seed `outline`, which meets WCAG 1.4.11
+      // (>= 3:1) against every Thamrin surface.
+      outlineVariant: palette.base300,
+    );
 
     return _buildThemeData(
       colorScheme: colorScheme,
@@ -138,7 +130,32 @@ abstract final class ThamrinTheme {
             brandGradient: raw.brandGradient,
           );
 
-    final colorScheme = seedScheme.copyWith(
+    // Dark themes keep the Material 3 seed `outline` and `outlineVariant`.
+    // Dark brand palettes (such as `mypimclub`) can share `base-200` and
+    // `base-300`, so `base-300` is not a visible hairline on `base-200`.
+    final colorScheme = _applyPalette(seedScheme, palette);
+
+    return _buildThemeData(
+      colorScheme: colorScheme,
+      palette: palette,
+      brightness: Brightness.dark,
+      pageTransitionsTheme: pageTransitionsTheme,
+      fontFamily: fontFamily,
+    );
+  }
+
+  /// Maps Thamrin palette roles onto a seeded [ColorScheme].
+  ///
+  /// Every `surfaceContainer*` role is mapped so stock Material 3 widgets never
+  /// fall back to unrelated seeded cool-gray surfaces. Raised surfaces
+  /// (dialogs, date pickers, search bars use `surfaceContainerHigh`) resolve to
+  /// `base-100`, matching Web `modal-box` / dropdown `bg-base-100` and
+  /// `ThamrinDialog`.
+  static ColorScheme _applyPalette(
+    ColorScheme seedScheme,
+    ThamrinPalette palette,
+  ) {
+    return seedScheme.copyWith(
       primary: palette.primary,
       onPrimary: palette.primaryContent,
       secondary: palette.secondary,
@@ -147,18 +164,13 @@ abstract final class ThamrinTheme {
       onTertiary: palette.accentContent,
       surface: palette.base100,
       onSurface: palette.baseContent,
+      surfaceContainerLowest: palette.base100,
       surfaceContainerLow: palette.base200,
       surfaceContainer: palette.base300,
+      surfaceContainerHigh: palette.base100,
+      surfaceContainerHighest: palette.base300,
       error: palette.error,
       onError: palette.errorContent,
-    );
-
-    return _buildThemeData(
-      colorScheme: colorScheme,
-      palette: palette,
-      brightness: Brightness.dark,
-      pageTransitionsTheme: pageTransitionsTheme,
-      fontFamily: fontFamily,
     );
   }
 
@@ -178,6 +190,16 @@ abstract final class ThamrinTheme {
       fontFamilyFallback: palette.fontFamilyFallback,
     );
 
+    final selectorShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(ThamrinTokens.radiusSelector),
+    );
+    OutlineInputBorder fieldBorder(Color color, {double width = 1}) {
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(ThamrinTokens.radiusField),
+        borderSide: BorderSide(color: color, width: width),
+      );
+    }
+
     return baseTheme.copyWith(
       scaffoldBackgroundColor: palette.base100,
       disabledColor: palette.disabled,
@@ -193,37 +215,63 @@ abstract final class ThamrinTheme {
         elevation: ThamrinTokens.elevationNone,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(ThamrinTokens.radiusBox),
-          side: BorderSide(color: palette.base300),
+          side: BorderSide(color: colorScheme.outlineVariant),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: palette.base100,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(ThamrinTokens.radiusBox),
+          side: BorderSide(color: colorScheme.outlineVariant),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(ThamrinTokens.radiusField),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(ThamrinTokens.radiusField),
-          borderSide: BorderSide(color: palette.base300),
+        border: fieldBorder(colorScheme.outline),
+        enabledBorder: fieldBorder(colorScheme.outline),
+        focusedBorder: fieldBorder(colorScheme.primary, width: 2),
+        errorBorder: fieldBorder(colorScheme.error),
+        focusedErrorBorder: fieldBorder(colorScheme.error, width: 2),
+        disabledBorder: fieldBorder(
+          colorScheme.onSurface.withValues(alpha: 0.12),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(ThamrinTokens.radiusSelector),
-          ),
-        ),
+        style: FilledButton.styleFrom(shape: selectorShape),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(ThamrinTokens.radiusSelector),
-          ),
-        ),
+        // ElevatedButton is a secondary-emphasis action. Paint it on
+        // `base-100` with an accessible `outline` border so it never renders
+        // as a near-invisible `base-200` chip on white pages or dialogs.
+        style:
+            ElevatedButton.styleFrom(
+              backgroundColor: colorScheme.surface,
+              foregroundColor: colorScheme.primary,
+              shape: selectorShape,
+            ).copyWith(
+              side: WidgetStateProperty.resolveWith<BorderSide>(
+                (states) => BorderSide(
+                  color: states.contains(WidgetState.disabled)
+                      ? colorScheme.onSurface.withValues(alpha: 0.12)
+                      : colorScheme.outline,
+                ),
+              ),
+            ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(ThamrinTokens.radiusSelector),
-          ),
+        style: OutlinedButton.styleFrom(shape: selectorShape),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: colorScheme.primary,
+          shape: selectorShape,
+        ),
+      ),
+      // Shape only: variant colors (`IconButton.filled`, `.filledTonal`,
+      // `.outlined`, standard) keep their Material 3 color roles.
+      iconButtonTheme: const IconButtonThemeData(
+        style: ButtonStyle(
+          shape: WidgetStatePropertyAll<OutlinedBorder>(CircleBorder()),
         ),
       ),
       extensions: <ThemeExtension<dynamic>>[

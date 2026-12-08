@@ -107,12 +107,12 @@ class ThamrinCard extends StatelessWidget {
         if (headerWidget != null) ...<Widget>[
           headerWidget,
           if (child != null || footer != null)
-            Divider(height: 1, thickness: 1, color: colorScheme.outline),
+            Divider(height: 1, thickness: 1, color: colorScheme.outlineVariant),
         ],
         if (child != null)
           Padding(padding: padding ?? EdgeInsets.all(spacing.md), child: child),
         if (footer != null) ...<Widget>[
-          Divider(height: 1, thickness: 1, color: colorScheme.outline),
+          Divider(height: 1, thickness: 1, color: colorScheme.outlineVariant),
           Container(
             color: colors.surfaceSubtle.withValues(alpha: 0.5),
             padding: EdgeInsets.symmetric(
@@ -134,7 +134,7 @@ class ThamrinCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: boxRadius,
-        side: BorderSide(color: borderColor ?? colorScheme.outline),
+        side: BorderSide(color: borderColor ?? colorScheme.outlineVariant),
       ),
       child: onTap == null
           ? bodyContent

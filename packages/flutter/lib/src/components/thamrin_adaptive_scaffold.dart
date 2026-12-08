@@ -55,7 +55,7 @@ class ThamrinPageHeader extends StatelessWidget {
           ),
       decoration: BoxDecoration(
         color: colorScheme.surface,
-        border: Border(bottom: BorderSide(color: colorScheme.outline)),
+        border: Border(bottom: BorderSide(color: colorScheme.outlineVariant)),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -245,7 +245,7 @@ class ThamrinAdaptiveScaffold extends StatelessWidget {
                 VerticalDivider(
                   width: 1,
                   thickness: 1,
-                  color: colorScheme.outline,
+                  color: colorScheme.outlineVariant,
                 ),
               ],
               Expanded(key: _bodySlotKey, child: body),
