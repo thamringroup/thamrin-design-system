@@ -9,6 +9,13 @@ enum ThamrinButtonVariant { primary, secondary, outline, ghost, destructive }
 enum ThamrinButtonSize { sm, md, lg }
 
 /// Token-driven Material 3 action button supporting loading and disabled states.
+///
+/// * Disabled filled variants paint an `onSurface` 12% container with an
+///   `onSurface` 70% label, which keeps the label at WCAG >= 4.5:1 against the
+///   container for every Thamrin brand in light and dark mode.
+/// * Loading keeps the active variant colors (the spinner uses the active
+///   foreground) so a loading primary action still reads as primary. Taps,
+///   long presses, and keyboard activation are blocked while loading.
 class ThamrinButton extends StatelessWidget {
   const ThamrinButton({
     this.label,
@@ -38,11 +45,24 @@ class ThamrinButton extends StatelessWidget {
   final Widget? trailingIcon;
   final String? semanticLabel;
 
+  /// Alpha of `colorScheme.onSurface` used for disabled filled containers.
+  static const double disabledContainerAlpha = 0.12;
+
+  /// Alpha of `colorScheme.onSurface` used for disabled labels, icons, and
+  /// outline borders.
+  static const double disabledContentAlpha = 0.7;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final colors = context.thamrinColors;
+    final disabledContainer = colorScheme.onSurface.withValues(
+      alpha: disabledContainerAlpha,
+    );
+    final disabledContent = colorScheme.onSurface.withValues(
+      alpha: disabledContentAlpha,
+    );
     final spacing = context.thamrinSpacing;
     final radius = context.thamrinRadius;
 
@@ -102,6 +122,11 @@ class ThamrinButton extends StatelessWidget {
         variant == ThamrinButtonVariant.secondary ||
         variant == ThamrinButtonVariant.destructive;
 
+    // While loading, the button is non-interactive (`onPressed: null`) but
+    // keeps its active colors instead of the disabled palette.
+    bool isDisabled(Set<WidgetState> states) =>
+        !loading && states.contains(WidgetState.disabled);
+
     final baseStyle = ButtonStyle(
       elevation: const WidgetStatePropertyAll<double>(0),
       minimumSize: WidgetStatePropertyAll<Size>(
@@ -115,28 +140,34 @@ class ThamrinButton extends StatelessWidget {
         TextStyle(fontSize: fontSize, fontWeight: FontWeight.w600),
       ),
       backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-        if (states.contains(WidgetState.disabled)) {
-          return isFilled ? colors.disabled : Colors.transparent;
+        if (isDisabled(states)) {
+          return isFilled ? disabledContainer : Colors.transparent;
         }
         return activeBg;
       }),
       foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-        if (states.contains(WidgetState.disabled)) {
-          return isFilled ? colorScheme.surface : colors.disabled;
+        if (isDisabled(states)) {
+          return disabledContent;
+        }
+        return activeFg;
+      }),
+      iconColor: WidgetStateProperty.resolveWith<Color>((states) {
+        if (isDisabled(states)) {
+          return disabledContent;
         }
         return activeFg;
       }),
       side: borderSide == null
           ? null
           : WidgetStateProperty.resolveWith<BorderSide>((states) {
-              if (states.contains(WidgetState.disabled)) {
-                return BorderSide(color: colors.disabled);
+              if (isDisabled(states)) {
+                return BorderSide(color: disabledContent);
               }
               return borderSide;
             }),
     );
 
-    final spinnerColor = isFilled ? colorScheme.surface : colors.disabled;
+    final spinnerColor = activeFg;
     final contentChild =
         child ?? Text(label!, overflow: TextOverflow.ellipsis, softWrap: false);
 

@@ -35,7 +35,7 @@ class ThamrinDialog extends StatelessWidget {
       insetPadding: EdgeInsets.all(spacing.md),
       shape: RoundedRectangleBorder(
         borderRadius: radius.boxBorderRadius,
-        side: BorderSide(color: colorScheme.outline),
+        side: BorderSide(color: colorScheme.outlineVariant),
       ),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
@@ -68,7 +68,7 @@ class ThamrinDialog extends StatelessWidget {
                 ],
               ),
             ),
-            Divider(height: 1, thickness: 1, color: colorScheme.outline),
+            Divider(height: 1, thickness: 1, color: colorScheme.outlineVariant),
             Flexible(
               child: SingleChildScrollView(
                 padding: EdgeInsets.all(spacing.lg),
@@ -76,7 +76,11 @@ class ThamrinDialog extends StatelessWidget {
               ),
             ),
             if (actions.isNotEmpty) ...<Widget>[
-              Divider(height: 1, thickness: 1, color: colorScheme.outline),
+              Divider(
+                height: 1,
+                thickness: 1,
+                color: colorScheme.outlineVariant,
+              ),
               Container(
                 color: colors.surfaceSubtle.withValues(alpha: 0.5),
                 padding: EdgeInsets.symmetric(

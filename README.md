@@ -116,11 +116,11 @@ dependencies:
     thamrin_theme:
         git:
             url: https://github.com/thamringroup/thamrin-design-system.git
-            ref: v0.2.0
+            ref: v0.3.0
             path: packages/flutter
 ```
 
-> **Compatibility note (`package:material_ui` vs `package:flutter/material.dart`):** `thamrin_theme` targets Dart `>=3.13.0 <4.0.0`, Flutter `>=3.47.0`, and `material_ui: >=1.10.0 <2.0.0`. Apps already using `package:material_ui/material_ui.dart` (such as `salesinquiries`) adopt `thamrin_theme` directly. Apps still importing `package:flutter/material.dart` (such as `driver`) must migrate UI imports to `package:material_ui/material_ui.dart` (and wrap any remaining legacy third-party widgets in `MaterialUiCompatibilityBridge`) because `ThemeData` and `MaterialApp` from `material_ui` are distinct from legacy `flutter/material.dart`.
+> **Compatibility note (`package:material_ui` vs `package:flutter/material.dart`):** `thamrin_theme` targets Dart `>=3.13.0 <4.0.0`, Flutter `>=3.47.0`, and `material_ui: >=1.10.0 <2.0.0`. Apps already using `package:material_ui/material_ui.dart` (such as `salesinquiries`) adopt `thamrin_theme` directly. Apps still importing `package:flutter/material.dart` (such as `driver`) must migrate UI imports to `package:material_ui/material_ui.dart` (and wrap any remaining legacy third-party widgets in `ThamrinCompatibilityBridge`, see below) because `ThemeData` and `MaterialApp` from `material_ui` are distinct from legacy `flutter/material.dart`.
 
 ### Theme & Extensions Setup
 
@@ -146,6 +146,27 @@ final colors = context.thamrinColors;       // accent, info, success, warning, e
 final gradients = context.thamrinGradients; // optional brand gradient (e.g. mypimclub gold)
 final sizeClass = context.thamrinWindowSizeClass; // compact (<600), medium (600-839), expanded (>=840)
 ```
+
+### Color Roles & Contrast
+
+- `colorScheme.outline` is the Material 3 seeded outline and meets WCAG 1.4.11 (>= 3:1) against `surface`, every `surfaceContainer*` role, and `dialogTheme.backgroundColor` for every brand in light and dark mode. Use it for interactive control borders (text fields, outline buttons).
+- `colorScheme.outlineVariant` is the decorative hairline (`base-300` / `#E4E6EB` in light mode, seeded in dark mode). Use it for card, dialog, and header borders and dividers.
+- `surfaceContainerLowest` and `surfaceContainerHigh` map to `base-100`, `surfaceContainerLow` to `base-200`, `surfaceContainer` and `surfaceContainerHighest` to `base-300`. Stock `AlertDialog`, `SimpleDialog`, and date pickers render on `base-100`, like `ThamrinDialog`.
+- `inputDecorationTheme` uses `outline` (1 dp) unfocused, `primary` (2 dp) focused, `error` for errors, and `onSurface` at 12% when disabled.
+
+### Legacy `flutter/material` Widgets (`ThamrinCompatibilityBridge`)
+
+Use `ThamrinCompatibilityBridge` instead of `material_ui`'s `MaterialUiCompatibilityBridge`:
+
+```dart
+MaterialApp(
+  theme: ThamrinTheme.light(),
+  builder: (context, child) => ThamrinCompatibilityBridge(child: child!),
+  home: const HomePage(),
+);
+```
+
+The bridge maps the Thamrin `ThemeData` (color scheme, text theme, icon theme, and the app bar, card, dialog, input, filled/elevated/outlined/text/icon button themes) to a legacy `ThemeData`. It also forwards the modern `iconTheme`, which keeps `material_ui` `IconButton.filled` on `onPrimary` (with `MaterialUiCompatibilityBridge` it renders black87). `ThamrinCompatibilityBridge.legacyThemeOf(theme)` returns the mapped legacy `ThemeData` directly.
 
 ### Flutter Components (`package:thamrin_theme/components.dart`)
 

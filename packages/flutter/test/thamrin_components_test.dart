@@ -91,17 +91,23 @@ void main() {
       await tester.tap(find.text('Saving'));
       expect(tapped, 1);
 
-      // Disabled button resolves semantic disabled color on FilledButton.
+      // Disabled button resolves accessible onSurface disabled roles.
       final disabledButton = tester.widget<FilledButton>(
         find.ancestor(
           of: find.text('Disabled'),
           matching: find.byType(FilledButton),
         ),
       );
-      final bgColor = disabledButton.style?.backgroundColor?.resolve(
-        <WidgetState>{WidgetState.disabled},
+      const disabledStates = <WidgetState>{WidgetState.disabled};
+      final onSurface = ThamrinTokens.thamrin.baseContent;
+      expect(
+        disabledButton.style?.backgroundColor?.resolve(disabledStates),
+        onSurface.withValues(alpha: ThamrinButton.disabledContainerAlpha),
       );
-      expect(bgColor, ThamrinTokens.thamrin.disabled);
+      expect(
+        disabledButton.style?.foregroundColor?.resolve(disabledStates),
+        onSurface.withValues(alpha: ThamrinButton.disabledContentAlpha),
+      );
     });
   });
 
