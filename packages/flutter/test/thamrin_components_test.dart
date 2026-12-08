@@ -1,3 +1,5 @@
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thamrin_theme/thamrin_theme.dart';
@@ -289,6 +291,117 @@ void main() {
         expect(result, isTrue);
       },
     );
+
+    testWidgets(
+      'preserves material_ui MaterialLocalizations when root Navigator is legacy MaterialApp',
+      (tester) async {
+        final controller = TextEditingController();
+        addTearDown(controller.dispose);
+
+        await tester.pumpWidget(
+          // ignore: deprecated_member_use
+          legacy.MaterialApp(
+            home: MaterialApp(
+              theme: ThamrinTheme.light(brand: ThamrinBrand.yamaha),
+              home: Scaffold(
+                body: Builder(
+                  builder: (context) => ThamrinButton(
+                    label: 'Open Hybrid Dialog',
+                    onPressed: () => showThamrinDialog<void>(
+                      context: context,
+                      builder: (dialogContext) => ThamrinDialog(
+                        title: 'Assign Sales Representative',
+                        content: ThamrinTextField(
+                          controller: controller,
+                          label: 'PIC Name',
+                        ),
+                        actions: <Widget>[
+                          ThamrinButton(
+                            label: 'Close',
+                            size: ThamrinButtonSize.sm,
+                            onPressed: () => Navigator.of(dialogContext).pop(),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('Open Hybrid Dialog'));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('Assign Sales Representative'), findsOneWidget);
+        expect(find.text('PIC Name'), findsOneWidget);
+
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'PIC Name'),
+          'Andi Wijaya',
+        );
+        expect(controller.text, 'Andi Wijaya');
+
+        await tester.tap(find.text('Close'));
+        await tester.pumpAndSettle();
+        expect(find.byType(ThamrinDialog), findsNothing);
+      },
+    );
+
+    testWidgets('respects useRootNavigator: false inside nested Navigator', (
+      tester,
+    ) async {
+      final rootNavKey = GlobalKey<NavigatorState>();
+      final nestedNavKey = GlobalKey<NavigatorState>();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          navigatorKey: rootNavKey,
+          theme: ThamrinTheme.light(),
+          home: Scaffold(
+            body: Navigator(
+              key: nestedNavKey,
+              onGenerateRoute: (_) => PageRouteBuilder<void>(
+                pageBuilder: (context, _, _) => Center(
+                  child: ThamrinButton(
+                    label: 'Open Scoped Dialog',
+                    onPressed: () => showThamrinDialog<void>(
+                      context: context,
+                      useRootNavigator: false,
+                      builder: (dialogContext) => ThamrinDialog(
+                        title: 'Scoped Modal',
+                        content: const ThamrinTextField(label: 'Notes'),
+                        actions: <Widget>[
+                          ThamrinButton(
+                            label: 'Done',
+                            size: ThamrinButtonSize.sm,
+                            onPressed: () => Navigator.of(dialogContext).pop(),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Open Scoped Dialog'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Scoped Modal'), findsOneWidget);
+      expect(nestedNavKey.currentState!.canPop(), isTrue);
+      expect(rootNavKey.currentState!.canPop(), isFalse);
+
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThamrinDialog), findsNothing);
+    });
   });
 
   group('ThamrinAdaptiveScaffold & ThamrinPageHeader', () {
