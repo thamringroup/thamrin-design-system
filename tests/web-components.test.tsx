@@ -85,6 +85,10 @@ describe("Thamrin Web React Components", () => {
         fireEvent.change(input, { target: { value: "Siti" } });
         expect(onChange).toHaveBeenCalledTimes(1);
 
+        const field = input.parentElement as HTMLElement;
+        expect(field.className).toContain("border-[1.5px]");
+        expect(field.className).toContain("[--input-color:var(--color-field-border,var(--color-base-content))]");
+
         cleanup();
         render(
             <ThamrinInput label="Customer Name" error="Name is required" readOnly value="Locked" onChange={onChange} />,
@@ -92,6 +96,7 @@ describe("Thamrin Web React Components", () => {
         const errorInput = screen.getByLabelText(/Customer Name/) as HTMLInputElement;
         expect(errorInput.getAttribute("aria-invalid")).toBe("true");
         expect(errorInput.readOnly).toBe(true);
+        expect((errorInput.parentElement as HTMLElement).className).not.toContain("--color-field-border");
         expect(screen.getByRole("alert").textContent).toBe("Name is required");
 
         cleanup();

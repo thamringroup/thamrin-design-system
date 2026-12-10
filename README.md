@@ -11,7 +11,7 @@ Thamrin Group Design System (ADR-0012): single source of truth for **colors, typ
 Install directly from a pinned Git tag:
 
 ```bash
-pnpm add github:thamringroup/thamrin-design-system#v0.2.0
+pnpm add github:thamringroup/thamrin-design-system#v0.3.2
 ```
 
 > `react` and `react-dom` (`^18.0.0 || ^19.0.0`) are optional `peerDependencies`. CSS-only and TypeScript-token-only consumers do not need React installed.
@@ -116,7 +116,7 @@ dependencies:
     thamrin_theme:
         git:
             url: https://github.com/thamringroup/thamrin-design-system.git
-            ref: v0.3.1
+            ref: v0.3.2
             path: packages/flutter
 ```
 
@@ -149,10 +149,10 @@ final sizeClass = context.thamrinWindowSizeClass; // compact (<600), medium (600
 
 ### Color Roles & Contrast
 
-- `colorScheme.outline` is the Material 3 seeded outline and meets WCAG 1.4.11 (>= 3:1) against `surface`, every `surfaceContainer*` role, and `dialogTheme.backgroundColor` for every brand in light and dark mode. Use it for interactive control borders (text fields, outline buttons).
+- `colorScheme.outline` is the field border: `base-content` mixed into `base-100` (80% light, 70% dark; `#4C545F` in light mode), exposed as `ThamrinTheme.fieldBorder(palette)` and the web `--color-field-border` token. It is >= 6:1 against `surface`, every `surfaceContainer*` role, and `dialogTheme.backgroundColor` for every brand in light and dark mode. Use it for interactive control borders (text fields, outline buttons).
 - `colorScheme.outlineVariant` is the decorative hairline (`base-300` / `#E4E6EB` in light mode, seeded in dark mode). Use it for card, dialog, and header borders and dividers.
 - `surfaceContainerLowest` and `surfaceContainerHigh` map to `base-100`, `surfaceContainerLow` to `base-200`, `surfaceContainer` and `surfaceContainerHighest` to `base-300`. Stock `AlertDialog`, `SimpleDialog`, and date pickers render on `base-100`, like `ThamrinDialog`.
-- `inputDecorationTheme` uses `outline` (1 dp) unfocused, `primary` (2 dp) focused, `error` for errors, and `onSurface` at 12% when disabled.
+- `inputDecorationTheme` and `ThamrinTextField` use `outline` (1.5 dp) unfocused, `primary` (2 dp) focused, `error` (1.5 dp / 2 dp focused) for errors, and a muted disabled border.
 
 ### Legacy `flutter/material` Widgets (`ThamrinCompatibilityBridge`)
 

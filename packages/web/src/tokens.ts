@@ -154,6 +154,7 @@ export const thamrinTokens = {
                 error: "#d13438",
                 errorContent: "#ffffff",
                 disabled: "#a9a9a9",
+                fieldBorder: "#4c545f",
             },
             gradients: {
                 brand: null,
@@ -198,6 +199,7 @@ export const thamrinTokens = {
                 error: "#d13438",
                 errorContent: "#ffffff",
                 disabled: "#a9a9a9",
+                fieldBorder: "#4c545f",
             },
             gradients: {
                 brand: null,
@@ -243,6 +245,7 @@ export const thamrinTokens = {
                 error: "#d13438",
                 errorContent: "#ffffff",
                 disabled: "#757575",
+                fieldBorder: "#b3b3b3",
             },
             gradients: {
                 brand: {
@@ -291,6 +294,7 @@ export const thamrinTokens = {
                 error: "#d13438",
                 errorContent: "#ffffff",
                 disabled: "#a9a9a9",
+                fieldBorder: "#4c545f",
             },
             gradients: {
                 brand: null,

@@ -68,7 +68,7 @@ abstract final class ThamrinTheme {
       brightness: Brightness.light,
     );
     final colorScheme = _applyPalette(seedScheme, palette).copyWith(
-      // Keep seeded outline (>= 3:1); use base-300 only for outlineVariant hairlines.
+      // base-300 hairlines for cards/dialogs; outline stays the strong field border.
       outlineVariant: palette.base300,
     );
 
@@ -135,6 +135,17 @@ abstract final class ThamrinTheme {
     );
   }
 
+  /// Text field and outline-button border: base-content mixed into base-100
+  /// (80% light, 70% dark), >= 6:1 on every Thamrin surface. Matches the
+  /// web `--color-field-border` token.
+  static Color fieldBorder(ThamrinPalette palette) {
+    return Color.lerp(
+      palette.base100,
+      palette.baseContent,
+      palette.isDark ? 0.7 : 0.8,
+    )!;
+  }
+
   static ColorScheme _applyPalette(
     ColorScheme seedScheme,
     ThamrinPalette palette,
@@ -154,6 +165,7 @@ abstract final class ThamrinTheme {
       // Dialogs/menus use surfaceContainerHigh; keep them on base-100.
       surfaceContainerHigh: palette.base100,
       surfaceContainerHighest: palette.base300,
+      outline: fieldBorder(palette),
       error: palette.error,
       onError: palette.errorContent,
     );
@@ -178,7 +190,7 @@ abstract final class ThamrinTheme {
     final selectorShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(ThamrinTokens.radiusSelector),
     );
-    OutlineInputBorder fieldBorder(Color color, {double width = 1}) {
+    OutlineInputBorder inputBorder(Color color, {double width = 1.5}) {
       return OutlineInputBorder(
         borderRadius: BorderRadius.circular(ThamrinTokens.radiusField),
         borderSide: BorderSide(color: color, width: width),
@@ -212,12 +224,12 @@ abstract final class ThamrinTheme {
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        border: fieldBorder(colorScheme.outline),
-        enabledBorder: fieldBorder(colorScheme.outline),
-        focusedBorder: fieldBorder(colorScheme.primary, width: 2),
-        errorBorder: fieldBorder(colorScheme.error),
-        focusedErrorBorder: fieldBorder(colorScheme.error, width: 2),
-        disabledBorder: fieldBorder(
+        border: inputBorder(colorScheme.outline),
+        enabledBorder: inputBorder(colorScheme.outline),
+        focusedBorder: inputBorder(colorScheme.primary, width: 2),
+        errorBorder: inputBorder(colorScheme.error),
+        focusedErrorBorder: inputBorder(colorScheme.error, width: 2),
+        disabledBorder: inputBorder(
           colorScheme.onSurface.withValues(alpha: 0.12),
         ),
       ),

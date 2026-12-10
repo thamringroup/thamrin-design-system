@@ -23,7 +23,7 @@ Matcher _atLeast(double ratio, String reason) =>
 void main() {
   group('ColorScheme outline contrast (WCAG 1.4.11)', () {
     for (final (name, theme) in _allThemes) {
-      test('$name: outline >= 3:1 on every surface it borders', () {
+      test('$name: outline >= 6:1 on every surface it borders', () {
         final scheme = theme.colorScheme;
         final dialogBg = theme.dialogTheme.backgroundColor!;
         final surfaces = <String, Color>{
@@ -37,7 +37,7 @@ void main() {
         for (final MapEntry(key: label, value: surface) in surfaces.entries) {
           expect(
             _contrast(scheme.outline, surface),
-            _atLeast(3.0, 'outline vs $label'),
+            _atLeast(6.0, 'outline vs $label'),
             reason: '$name outline ${scheme.outline} vs $label $surface',
           );
         }
@@ -59,20 +59,20 @@ void main() {
       });
     }
 
-    test(
-      'light themes map outlineVariant to base-300 and keep seeded outline',
-      () {
-        for (final brand in ThamrinBrand.values) {
-          final theme = ThamrinTheme.light(brand: brand);
-          expect(
-            theme.colorScheme.outlineVariant,
-            const Color(0xFFE4E6EB),
-            reason: brand.name,
-          );
-          expect(theme.colorScheme.outline, isNot(const Color(0xFFE4E6EB)));
-        }
-      },
-    );
+    test('light themes map outlineVariant to base-300 and outline to the '
+        'web --color-field-border', () {
+      for (final brand in ThamrinBrand.values) {
+        final scheme = ThamrinTheme.light(brand: brand).colorScheme;
+        expect(
+          scheme.outlineVariant,
+          const Color(0xFFE4E6EB),
+          reason: brand.name,
+        );
+        expect(scheme.outline.toARGB32(), 0xFF4C545F, reason: brand.name);
+      }
+      final pim = ThamrinTheme.fromBrand(ThamrinBrand.mypimclub).colorScheme;
+      expect(pim.outline.toARGB32(), 0xFFB3B3B3);
+    });
   });
 
   group('Surface containers', () {
@@ -144,7 +144,7 @@ void main() {
 
         final enabled = input.enabledBorder! as OutlineInputBorder;
         expect(enabled.borderSide.color, scheme.outline);
-        expect(enabled.borderSide.width, 1.0);
+        expect(enabled.borderSide.width, 1.5);
         expect(enabled.borderRadius, radius);
         for (final surface in <Color>[
           scheme.surface,
@@ -154,12 +154,13 @@ void main() {
         ]) {
           expect(
             _contrast(enabled.borderSide.color, surface),
-            _atLeast(3.0, 'enabledBorder vs $surface'),
+            _atLeast(6.0, 'enabledBorder vs $surface'),
           );
         }
 
         final border = input.border! as OutlineInputBorder;
         expect(border.borderSide.color, scheme.outline);
+        expect(border.borderSide.width, 1.5);
         expect(border.borderRadius, radius);
 
         final focused = input.focusedBorder! as OutlineInputBorder;
@@ -168,6 +169,7 @@ void main() {
 
         final error = input.errorBorder! as OutlineInputBorder;
         expect(error.borderSide.color, scheme.error);
+        expect(error.borderSide.width, 1.5);
         final focusedError = input.focusedErrorBorder! as OutlineInputBorder;
         expect(focusedError.borderSide.color, scheme.error);
         expect(focusedError.borderSide.width, 2.0);
@@ -180,20 +182,33 @@ void main() {
       });
     }
 
-    testWidgets('ThamrinTextField keeps colorScheme.outline borders', (
-      tester,
-    ) async {
-      final theme = ThamrinTheme.light();
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: theme,
-          home: const Scaffold(body: ThamrinTextField(label: 'Name')),
-        ),
-      );
-      final field = tester.widget<TextField>(find.byType(TextField));
-      final enabled = field.decoration!.enabledBorder! as OutlineInputBorder;
-      expect(enabled.borderSide.color, theme.colorScheme.outline);
-    });
+    for (final (name, theme) in _allThemes) {
+      testWidgets('$name: ThamrinTextField uses 1.5 dp outline borders', (
+        tester,
+      ) async {
+        final scheme = theme.colorScheme;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: theme,
+            home: const Scaffold(body: ThamrinTextField(label: 'Name')),
+          ),
+        );
+        final decoration = tester
+            .widget<TextField>(find.byType(TextField))
+            .decoration!;
+        for (final (border, color, width) in <(InputBorder?, Color, double)>[
+          (decoration.border, scheme.outline, 1.5),
+          (decoration.enabledBorder, scheme.outline, 1.5),
+          (decoration.focusedBorder, scheme.primary, 2.0),
+          (decoration.errorBorder, scheme.error, 1.5),
+          (decoration.focusedErrorBorder, scheme.error, 2.0),
+        ]) {
+          final side = (border! as OutlineInputBorder).borderSide;
+          expect(side.color, color);
+          expect(side.width, width);
+        }
+      });
+    }
   });
 
   group('Button themes', () {
@@ -219,7 +234,7 @@ void main() {
         expect(elevated.foregroundColor?.resolve(enabled), scheme.primary);
         final side = elevated.side!.resolve(enabled)!;
         expect(side.color, scheme.outline);
-        expect(_contrast(side.color, scheme.surface), _atLeast(3.0, 'side'));
+        expect(_contrast(side.color, scheme.surface), _atLeast(6.0, 'side'));
         expect(
           elevated.side!.resolve(disabled)!.color,
           scheme.onSurface.withValues(alpha: 0.12),

@@ -142,6 +142,7 @@ void main() {
           legacyTheme.inputDecorationTheme.enabledBorder!
               as legacy.OutlineInputBorder;
       expect(enabled.borderSide.color, scheme.outline);
+      expect(enabled.borderSide.width, 1.5);
       expect(
         enabled.borderRadius,
         BorderRadius.circular(ThamrinTokens.radiusField),
@@ -181,6 +182,33 @@ void main() {
       );
       expect(legacyMaterial.color, scheme.surface);
     });
+
+    for (final brand in ThamrinBrand.values) {
+      for (final theme in <ThemeData>[
+        ThamrinTheme.light(brand: brand),
+        ThamrinTheme.dark(brand: brand),
+      ]) {
+        final mode = theme.brightness.name;
+        test('${brand.name} $mode: legacy input borders match modern', () {
+          final legacyTheme = ThamrinCompatibilityBridge.legacyThemeOf(theme);
+          final scheme = theme.colorScheme;
+          final input = legacyTheme.inputDecorationTheme;
+          expect(legacyTheme.colorScheme.outline, scheme.outline);
+          for (final (border, color, width)
+              in <(legacy.InputBorder?, Color, double)>[
+                (input.border, scheme.outline, 1.5),
+                (input.enabledBorder, scheme.outline, 1.5),
+                (input.focusedBorder, scheme.primary, 2.0),
+                (input.errorBorder, scheme.error, 1.5),
+                (input.focusedErrorBorder, scheme.error, 2.0),
+              ]) {
+            final side = (border! as legacy.OutlineInputBorder).borderSide;
+            expect(side.color, color);
+            expect(side.width, width);
+          }
+        });
+      }
+    }
 
     test('legacyThemeOf caches per modern ThemeData instance', () {
       final theme = ThamrinTheme.light();

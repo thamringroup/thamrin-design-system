@@ -68,8 +68,11 @@ export const ThamrinInput = forwardRef<HTMLInputElement, ThamrinInputProps>(func
             )}
             <div
                 className={cx(
-                    "input input-bordered flex w-full items-center gap-2 rounded-field",
+                    "input input-bordered flex w-full items-center gap-2 rounded-field border-[1.5px]",
                     INPUT_SIZE_CLASSES[size],
+                    // daisyUI defaults to a 20% base-content border; use the >= 5.5:1 field border token.
+                    !hasError &&
+                        "[--input-color:var(--color-field-border,var(--color-base-content))] focus-within:[--input-color:var(--color-base-content)]",
                     hasError && "input-error border-error",
                     disabled &&
                         "cursor-not-allowed border-base-300 bg-base-200 text-[var(--color-disabled)] opacity-100",
