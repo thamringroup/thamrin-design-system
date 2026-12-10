@@ -69,6 +69,20 @@ function hexToDartColor(hex) {
     throw new Error(`Expected 6 or 8 hex digits for color, got "${hex}"`);
 }
 
+// Mirrors ThamrinTheme._fieldBorder in packages/flutter/lib/src/theme.dart.
+const FIELD_BORDER_MIX = { light: 0.8, dark: 0.7 };
+
+/**
+ * Linearly mix two #rrggbb colors in sRGB (CSS `color-mix(in srgb, ...)`, Flutter `Color.lerp`).
+ */
+function mixHex(from, to, t) {
+    const channels = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+    const a = channels(from);
+    const b = channels(to);
+    const mixed = a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    return `#${mixed.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
+
 /**
  * Format a W3C shadow token into a CSS box-shadow string.
  */
@@ -135,19 +149,22 @@ async function resolveBrandTokens(brandName) {
     }
 
     const tokens = resolvedDictionary.tokens;
+    const colorScheme = String(getTokenValue(tokens.theme.meta.colorScheme));
+    const base100 = getTokenValue(tokens.theme.color.base100);
+    const baseContent = getTokenValue(tokens.theme.color.baseContent);
     return {
         brand: brandName,
         meta: {
             name: getTokenValue(tokens.theme.meta.name),
             isDefault: Boolean(getTokenValue(tokens.theme.meta.isDefault)),
             prefersDark: Boolean(getTokenValue(tokens.theme.meta.prefersDark)),
-            colorScheme: String(getTokenValue(tokens.theme.meta.colorScheme)),
+            colorScheme,
         },
         colors: {
-            base100: getTokenValue(tokens.theme.color.base100),
+            base100,
             base200: getTokenValue(tokens.theme.color.base200),
             base300: getTokenValue(tokens.theme.color.base300),
-            baseContent: getTokenValue(tokens.theme.color.baseContent),
+            baseContent,
             primary: getTokenValue(tokens.theme.color.primary),
             primaryContent: getTokenValue(tokens.theme.color.primaryContent),
             secondary: getTokenValue(tokens.theme.color.secondary),
@@ -165,6 +182,7 @@ async function resolveBrandTokens(brandName) {
             error: getTokenValue(tokens.theme.color.error),
             errorContent: getTokenValue(tokens.theme.color.errorContent),
             disabled: getTokenValue(tokens.theme.color.disabled),
+            fieldBorder: mixHex(base100, baseContent, FIELD_BORDER_MIX[colorScheme] ?? FIELD_BORDER_MIX.light),
         },
         typography: {
             fontFamilySans: getTokenValue(tokens.theme.typography.fontFamilySans),
@@ -242,6 +260,7 @@ function renderDaisyUiThemeBlock(brandData) {
         `    --color-error: ${colors.error};`,
         `    --color-error-content: ${colors.errorContent};`,
         `    --color-disabled: ${colors.disabled};`,
+        `    --color-field-border: ${colors.fieldBorder};`,
         ...(brandGradientCss ? [`    --gradient-brand: ${brandGradientCss};`] : []),
         `    --radius-selector: ${core.radius.semantic.selector};`,
         `    --radius-field: ${core.radius.semantic.field};`,

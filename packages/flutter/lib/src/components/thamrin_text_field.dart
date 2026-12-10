@@ -67,6 +67,13 @@ class ThamrinTextField extends StatelessWidget {
         : colorScheme.surface;
     final textColor = enabled ? colorScheme.onSurface : colors.disabled;
 
+    OutlineInputBorder border(Color color, {double width = 1.5}) {
+      return OutlineInputBorder(
+        borderRadius: fieldRadius,
+        borderSide: BorderSide(color: color, width: width),
+      );
+    }
+
     final decoration = InputDecoration(
       labelText: label,
       hintText: hint,
@@ -83,30 +90,12 @@ class ThamrinTextField extends StatelessWidget {
         horizontal: spacing.md,
         vertical: spacing.sm + spacing.xs,
       ),
-      border: OutlineInputBorder(
-        borderRadius: fieldRadius,
-        borderSide: BorderSide(color: colorScheme.outline),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: fieldRadius,
-        borderSide: BorderSide(color: colorScheme.outline),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: fieldRadius,
-        borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
-      ),
-      disabledBorder: OutlineInputBorder(
-        borderRadius: fieldRadius,
-        borderSide: BorderSide(color: colors.disabled.withValues(alpha: 0.6)),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: fieldRadius,
-        borderSide: BorderSide(color: colors.error),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: fieldRadius,
-        borderSide: BorderSide(color: colors.error, width: 1.5),
-      ),
+      border: border(colorScheme.outline),
+      enabledBorder: border(colorScheme.outline),
+      focusedBorder: border(colorScheme.primary, width: 2),
+      disabledBorder: border(colors.disabled.withValues(alpha: 0.6)),
+      errorBorder: border(colors.error),
+      focusedErrorBorder: border(colors.error, width: 2),
     );
 
     return TextFormField(

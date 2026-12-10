@@ -1,6 +1,6 @@
 {
     "name": "@thamringroup/design-system",
-    "version": "0.2.0",
+    "version": "0.3.2",
     "description": "Thamrin Group Design System — W3C design tokens, themes, and component library for Web (React + Tailwind v4 + daisyUI 5) and Flutter (Material 3)",
     "type": "module",
     "license": "MIT",

@@ -151,6 +151,7 @@ export declare const thamrinTokens: {
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
                 readonly disabled: "#a9a9a9";
+                readonly fieldBorder: "#4c545f";
             };
             readonly gradients: {
                 readonly brand: null;
@@ -195,6 +196,7 @@ export declare const thamrinTokens: {
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
                 readonly disabled: "#a9a9a9";
+                readonly fieldBorder: "#4c545f";
             };
             readonly gradients: {
                 readonly brand: null;
@@ -240,6 +242,7 @@ export declare const thamrinTokens: {
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
                 readonly disabled: "#757575";
+                readonly fieldBorder: "#b3b3b3";
             };
             readonly gradients: {
                 readonly brand: {
@@ -288,6 +291,7 @@ export declare const thamrinTokens: {
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
                 readonly disabled: "#a9a9a9";
+                readonly fieldBorder: "#4c545f";
             };
             readonly gradients: {
                 readonly brand: null;
@@ -337,6 +341,7 @@ export declare const thamrinTheme: {
         readonly error: "#d13438";
         readonly errorContent: "#ffffff";
         readonly disabled: "#a9a9a9";
+        readonly fieldBorder: "#4c545f";
     };
     readonly gradients: {
         readonly brand: null;
@@ -599,6 +604,7 @@ export declare const tokens: {
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
                 readonly disabled: "#a9a9a9";
+                readonly fieldBorder: "#4c545f";
             };
             readonly gradients: {
                 readonly brand: null;
@@ -643,6 +649,7 @@ export declare const tokens: {
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
                 readonly disabled: "#a9a9a9";
+                readonly fieldBorder: "#4c545f";
             };
             readonly gradients: {
                 readonly brand: null;
@@ -688,6 +695,7 @@ export declare const tokens: {
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
                 readonly disabled: "#757575";
+                readonly fieldBorder: "#b3b3b3";
             };
             readonly gradients: {
                 readonly brand: {
@@ -736,6 +744,7 @@ export declare const tokens: {
                 readonly error: "#d13438";
                 readonly errorContent: "#ffffff";
                 readonly disabled: "#a9a9a9";
+                readonly fieldBorder: "#4c545f";
             };
             readonly gradients: {
                 readonly brand: null;

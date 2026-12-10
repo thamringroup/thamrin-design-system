@@ -2,6 +2,22 @@
 
 All notable changes to this repository are documented here. Versions match the Git tags that consumers pin (`#vX.Y.Z` for pnpm, `ref: vX.Y.Z` for `flutter pub get`).
 
+## 0.3.2
+
+Text field borders were hard to see on low-end showroom LCDs and for older users.
+
+### Flutter (`thamrin_theme`)
+
+- `colorScheme.outline` is now `ThamrinTheme.fieldBorder(palette)`: `base-content` mixed into `base-100` (80% light, 70% dark). Light themes use `#4C545F` (7.7:1 on `base-100`, 7.0:1 on `base-200`); every brand and mode is >= 6:1 on all surfaces. It was the Material 3 seeded outline (`#73777F`, 4.5:1). `ThamrinButtonVariant.outline`, `OutlinedButton`, and the `elevatedButtonTheme` border pick it up too.
+- `inputDecorationTheme` and `ThamrinTextField` borders are 1.5 dp unfocused (was 1 dp) and 2 dp focused (`ThamrinTextField` was 1.5 dp). `ThamrinCompatibilityBridge` forwards both to legacy `flutter/material` text fields.
+- Cards, dialogs, page headers, and state views keep the `outlineVariant` hairline.
+
+### Web
+
+- New `--color-field-border` theme variable and `colors.fieldBorder` TypeScript token, using the same formula (`#4c545f` for light brands, `#b3b3b3` for `mypimclub`).
+- `ThamrinInput` uses a 1.5px `--color-field-border` border instead of daisyUI's 20% `base-content` border. Focus, error, and disabled colors are unchanged.
+- Package versions bumped to `0.3.2` to match the Git tag.
+
 ## 0.3.1 (Flutter `thamrin_theme`)
 
 - Trimmed redundant doc and inline comments across `thamrin_theme` and its test suite; no runtime or API changes.

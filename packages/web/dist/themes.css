@@ -26,6 +26,7 @@
     --color-error: #d13438;
     --color-error-content: #ffffff;
     --color-disabled: #a9a9a9;
+    --color-field-border: #4c545f;
     --radius-selector: 0.25rem;
     --radius-field: 0.25rem;
     --radius-box: 0.5rem;
@@ -56,6 +57,7 @@
     --color-error: #d13438;
     --color-error-content: #ffffff;
     --color-disabled: #a9a9a9;
+    --color-field-border: #4c545f;
     --radius-selector: 0.25rem;
     --radius-field: 0.25rem;
     --radius-box: 0.5rem;
@@ -86,6 +88,7 @@
     --color-error: #d13438;
     --color-error-content: #ffffff;
     --color-disabled: #757575;
+    --color-field-border: #b3b3b3;
     --gradient-brand: linear-gradient(90deg, #d6a44d 33%, #edd185 67%);
     --radius-selector: 0.25rem;
     --radius-field: 0.25rem;
@@ -124,6 +127,7 @@
     --color-error: #d13438;
     --color-error-content: #ffffff;
     --color-disabled: #a9a9a9;
+    --color-field-border: #4c545f;
     --radius-selector: 0.25rem;
     --radius-field: 0.25rem;
     --radius-box: 0.5rem;

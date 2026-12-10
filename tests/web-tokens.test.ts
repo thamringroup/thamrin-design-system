@@ -15,6 +15,18 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
 const WEB_DIST_DIR = path.join(ROOT_DIR, "packages", "web", "dist");
 
+function contrast(a: string, b: string): number {
+    const luminance = (hex: string) => {
+        const [r, g, bl] = [1, 3, 5].map((i) => {
+            const c = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+    };
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+}
+
 describe("Thamrin Web Design Tokens", () => {
     it("matches thamrin-web-template corporate palette and radii", () => {
         expect(thamrinTheme.name).toBe("thamrin");
@@ -88,6 +100,16 @@ describe("Thamrin Web Design Tokens", () => {
         });
     });
 
+    it("derives a >= 5.5:1 field border for every brand", () => {
+        expect(thamrinTheme.colors.fieldBorder).toBe("#4c545f");
+        expect(thamrinTokens.brands.mypimclub.colors.fieldBorder).toBe("#b3b3b3");
+        for (const [name, brand] of Object.entries(thamrinTokens.brands)) {
+            const { fieldBorder, base100, base200 } = brand.colors;
+            expect(contrast(fieldBorder, base100), `${name} vs base-100`).toBeGreaterThanOrEqual(5.5);
+            expect(contrast(fieldBorder, base200), `${name} vs base-200`).toBeGreaterThanOrEqual(5.5);
+        }
+    });
+
     it("generates Tailwind v4 @theme and daisyUI 5 CSS outputs", () => {
         const thamrinCssPath = path.join(WEB_DIST_DIR, "thamrin.css");
         const themesCssPath = path.join(WEB_DIST_DIR, "themes.css");
@@ -105,6 +127,7 @@ describe("Thamrin Web Design Tokens", () => {
         expect(thamrinCss).toContain("default: true;");
         expect(thamrinCss).toContain("--color-primary: #0f6cbd;");
         expect(thamrinCss).toContain("--color-disabled: #a9a9a9;");
+        expect(thamrinCss).toContain("--color-field-border: #4c545f;");
         expect(thamrinCss).toContain("--radius-box: 0.5rem;");
         expect(thamrinCss).toContain("@theme {");
         expect(thamrinCss).toContain("--font-sans:");
